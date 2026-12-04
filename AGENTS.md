@@ -45,9 +45,12 @@ Machine-enforced by ast-grep (`rules/*.yml`), the manifest (`Cargo.toml
    one line each. Test code may relax a lint. Enforced:
    `rules/no-lint-suppression.yml`.
 6. **Zero new dependencies without explicit operator approval.** Registry
-   pins only; no git deps, never a `path` dep. TLS is rustls-only with
-   `ring` — `deny.toml` bans `openssl-sys`, `native-tls` AND `aws-lc-sys`, and
-   the license allow-list is exhaustive over the committed lockfile. The
+   pins only; no git deps, never a `path` dep. TLS is rustls-only with the
+   `aws-lc-rs` provider — `deny.toml` bans `openssl-sys` and `native-tls`.
+   The ban on `aws-lc-sys` was lifted 2026-12-03 (operator ruling, bl-12b7):
+   `ring` has no post-quantum key exchange and `aws-lc-rs` has the hybrid
+   `X25519MLKEM768`, so the C compile the ban existed to refuse is now the
+   accepted price (DESIGN §2). The license allow-list is exhaustive over the committed lockfile. The
    crate is `publish = false`; making it publishable is an operator decision,
    not a chore.
 7. **`Mutex`/`RwLock` only in `src/state.rs`** (create it when the first lock

@@ -33,7 +33,9 @@ ignore = [
 [licenses]
 allow = [
     "MIT",
-    # The rustls/ring tree (bl-48d9, the operator-approved TLS set).
+    # The rustls tree (bl-48d9, the operator-approved TLS set; its provider
+    # moved from ring to aws-lc-rs under bl-12b7, and every licence that
+    # brought was already on this list — re-derived, not assumed).
     # serde_json's subtree is dual MIT-or-Apache and rides on the MIT arm;
     # ring is "Apache-2.0 AND ISC", so both of its arms must be allowed.
     # ring's AND-arm, and rxing's sole license (bl-d815) — the ZXing port
@@ -56,17 +58,21 @@ allow = [
 # hard error.
 multiple-versions = "warn"
 wildcards = "deny"
-# TLS stack ban, rustls-only (Rust Bootstrap v3 rule 6, and yog's amended
-# adaptation verbatim). The client's mTLS transport will be rustls with
-# `default-features = false` and `ring` — rustls' defaults select `aws-lc-rs`,
-# whose `aws-lc-sys` builds C, and a manifest edit that dropped the flag would
-# pull a C toolchain back in silently. Banning the three sys/bridge crates
-# makes that edit fail HERE instead. All three match nothing today, by design:
-# the ban predates the dependency so the first TLS ball cannot get it wrong.
+# TLS stack ban, rustls-only (Rust Bootstrap v3 rule 6). The client's mTLS
+# transport is rustls; these two are the other TLS stacks, and neither may
+# arrive by a transitive edge.
+#
+# **`aws-lc-sys` was on this list until 2026-12-03 and is deliberately off
+# it** (operator ruling, bl-12b7). It was banned for one reason: it builds C,
+# and rustls' default features select it, so a manifest edit dropping
+# `default-features = false` would have re-acquired a C toolchain silently.
+# The ruling reversed the trade: rustls' `ring` provider has no post-quantum
+# key exchange in any version, the `aws-lc-rs` provider has the hybrid
+# X25519MLKEM768, and the C compile is the accepted price of it. Do not put
+# the ban back to make a build simpler — that removes the key exchange.
 deny = [
     { crate = "openssl-sys" },
     { crate = "native-tls" },
-    { crate = "aws-lc-sys" },
 ]
 
 [sources]

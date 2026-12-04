@@ -58,9 +58,39 @@ frame; an answer is N ≥ 1 reply frames then a zero-length terminator frame;
 only — the JSON layer is the codec's, not the framing's).
 
 The channel is mTLS, both ends authenticating with certificates. The client
-side will be rustls with `default-features = false` and `ring` — `deny.toml`
-already bans `aws-lc-sys`, `openssl-sys` and `native-tls` so the first
-transport ball cannot get this wrong.
+side is rustls with `default-features = false` and the `aws-lc-rs` provider;
+`deny.toml` bans `openssl-sys` and `native-tls`.
+
+**The key exchange is post-quantum, and that is why the provider is
+`aws-lc-rs`** (operator ruling 2026-12-03, bl-12b7). Every connection this
+seat opens offers and prefers the hybrid group `X25519MLKEM768` — X25519 and
+ML-KEM-768 run together, secret if either holds — and still offers plain
+`X25519`, so it lands against a server that has not moved yet; the server
+and its clients roll out separately and both orders must work. `src/tls.rs`
+names no group: the list is the provider's default under rustls'
+`prefer-post-quantum` feature, and `src/tls/tests.rs` proves both halves
+against a peer offering only the one group and only the other.
+
+This reverses the first ruling, which was `ring` with `aws-lc-sys` on
+`deny.toml`'s ban list. That ban had one reason — `aws-lc-sys` builds C, and
+a manifest edit that dropped `default-features = false` would have re-acquired
+a C toolchain silently. `ring` has no post-quantum key exchange in any
+version, so the choice became a C toolchain or a channel a recorded
+handshake can be decrypted from later; the ban was lifted. What it costs,
+measured: a C compiler for every target (the host's `cc`; the NDK's clang for
+both APK ABIs, which `cargo ndk` already supplies) and nothing else — no
+cmake, no NASM, no bindgen, because `aws-lc-sys` builds through the `cc` crate
+and carries its own bindings for these targets. The `ring` crate itself stays
+in the manifest for what spends it directly (§5: the registration key).
+
+**What is NOT post-quantum, so nobody reads the paragraph above as more than
+it is:** the certificates. Authentication is still classical signatures —
+the operator CA and every leaf — and so is the P-256 registration key (§5)
+and the APK's own signature (§20). A post-quantum key exchange protects
+today's traffic from a later decryption; it does not stop a future forger.
+There is no deployable fix for that half yet. The packaged `curl` (§16.1)
+gets the same key exchange from its own OpenSSL, pinned on the 3.5 line for
+that reason (`Makefile`).
 
 The reply codec is hand-written strict decode, mirroring the server's
 hand-codec discipline (`src/boundary/codec.rs` there). `serde_json` enters as
@@ -519,7 +549,7 @@ One row per module, the same discipline as yog DESIGN §12: anything projected
 | `src/shell/screens/records/points.rs` + `records/acts.rs` | android-only: the fork points as controls — the operable notches and the `config/<name>` heads — and the foot's two acts over the two picks | landed (bl-99fd) |
 | `src/codec/row.rs` | the row acts' three spellings and the `flagged` receipt (§13.5), plus the three readings the menu is built from — one roster, one home, shared by the codec, the seat and the paint | landed (bl-f97c) |
 | `src/material.rs` | the seat's key material: three answers (off / half-provisioned named in full / provisioned), and `address` as a list in dial order (§21) | landed (bl-48d9; the list, bl-eb8e) |
-| `src/tls.rs` | rustls client config, ring named never defaulted | landed (bl-48d9) |
+| `src/tls.rs` | rustls client config, the provider (aws-lc-rs, §2) named never defaulted | landed (bl-48d9; provider bl-12b7) |
 | `src/transport.rs` | the Seat: one connection per ask, the address list dialled in order with the endpoint that worked first (§21), each server name off the endpoint dialled | landed (bl-48d9; the list, bl-eb8e) |
 | `src/transport/wire.rs` | `Wire`, the four-class failure and its two predicates: which end failed, and whether the act was written and never answered (§19.1) | landed (bl-8641, third class bl-8bd0, fourth bl-07b1, split out bl-07b1) |
 | `src/test_support.rs` + `test_support/serve.rs` | tests only: openssl-minted PKI; the one-shot and scripted multi-connection mTLS answering servers | landed (bl-48d9, split bl-5a98) |
@@ -1449,7 +1479,10 @@ rather than effort.**
 server's library and its binaries both build for `aarch64-linux-android`
 against the pinned NDK, with `balls`, `brazen`, `litany`, `ureq`, `rustls` and
 `ring` in the graph and no C toolchain acquired: `ring` is the crypto provider
-on both ends already, for the reason this repo's own manifest gives. The
+on both ends already, for the reason this repo's own manifest gives. (That
+was the graph on the day of the measurement. Both ends have since moved to
+`aws-lc-rs` for the post-quantum key exchange — §2 — which adds a C compile
+the NDK's clang does; it changes nothing below.) The
 release link produces a ~13 MB PIE executable for `/system/bin/linker64`, min
 API 21. So *"does the Rust cross-compile"* — the question that usually decides
 this kind of question — is answered yes and is not the obstacle.

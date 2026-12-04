@@ -61,14 +61,18 @@ BUSYBOX_VERSION := 1.36.1
 BUSYBOX_SHA256  := b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314
 CURL_VERSION    := 8.11.1
 CURL_SHA256     := c7ca7db48b0909743eaef34250da02c19bc61d4f1dcedd6603f109409536ab56
-OPENSSL_VERSION := 3.4.0
-OPENSSL_SHA256  := e15dda82fe2fe8139dc2ac21a36d4ca01d5313c75f99f46c4e8a27709b7294bf
+# OpenSSL is on the 3.5 LTS line and may not go below it (bl-12b7): 3.5 is the
+# first release with ML-KEM, and it offers the hybrid X25519MLKEM768 key share
+# by default, so the packaged curl prefers a post-quantum key exchange with no
+# flag of its own. 3.4 and earlier have no post-quantum group at all.
+OPENSSL_VERSION := 3.5.10
+OPENSSL_SHA256  := 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
 
 # The executables alone, for the loop where only they matter. `apk` runs this
 # first, so this target is the named hand-run and not a second recipe. It is
 # cached under `target/natives`: the first run on a box builds OpenSSL, curl
 # and busybox for every ABI in the list and takes minutes, and every run after
-# it does nothing. It needs the NDK (as `apk` does) and, on that first run,
+# it does nothing — until a pin above moves, which builds afresh. It needs the NDK (as `apk` does) and, on that first run,
 # the network.
 natives:
 	@BUSYBOX_VERSION='$(BUSYBOX_VERSION)' BUSYBOX_SHA256='$(BUSYBOX_SHA256)' \
@@ -310,8 +314,8 @@ leak-scan:
 	@scripts/leak-scan.sh
 
 # Supply-chain audit (cargo-deny 0.20.2 — see deny.toml): licenses,
-# advisories, bans (openssl-sys / native-tls / aws-lc-sys — rustls-only,
-# ring-only, before the first TLS dependency even lands), and known-registry
+# advisories, bans (openssl-sys / native-tls — rustls-only; aws-lc-sys came
+# off that list on 2026-12-03, deny.toml says why), and known-registry
 # sources.
 # The advisories are deliberately NOT in `deny` (ops bl-fb2c): an advisory is
 # a fact about the day, not the tree, and a gate that judged trees by it

@@ -237,11 +237,22 @@ fn scripted(
 /// The server half's TLS config over the minted files: client certificates
 /// required, chaining to `ca`.
 pub(super) fn config(dir: &Path, ca: &str, leaf: &str) -> Arc<rustls::ServerConfig> {
+    config_with(dir, ca, leaf, rustls::crypto::aws_lc_rs::default_provider())
+}
+
+/// [`config`], over a provider the test names — the one knob that stands up
+/// a server offering a chosen key exchange list (bl-12b7).
+pub fn config_with(
+    dir: &Path,
+    ca: &str,
+    leaf: &str,
+    provider: rustls::crypto::CryptoProvider,
+) -> Arc<rustls::ServerConfig> {
     let mut store = rustls::RootCertStore::empty();
     for anchor in CertificateDer::pem_file_iter(dir.join(format!("{ca}.pem"))).unwrap() {
         store.add(anchor.unwrap()).unwrap();
     }
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(provider);
     let verifier = rustls::server::WebPkiClientVerifier::builder_with_provider(
         Arc::new(store),
         Arc::clone(&provider),

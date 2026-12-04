@@ -10,8 +10,15 @@
 //!
 //! **The provider is named, never defaulted.** The builder's process-global
 //! default is a panic path when none is installed or two are (AGENTS.md rule
-//! 4); naming `ring` outright removes the global read and the panic with it —
-//! and `ring` is the ruling's own condition (deny.toml bans `aws-lc-sys`).
+//! 4); naming it outright removes the global read and the panic with it.
+//!
+//! **It is `aws-lc-rs`, for the key exchange** (operator ruling 2026-12-03,
+//! bl-12b7). Its default group list leads with the hybrid `X25519MLKEM768`
+//! and keeps plain `X25519` behind it, so this seat offers and prefers a
+//! post-quantum exchange and still lands against a server that has not moved.
+//! `ring`, the provider until then, has no post-quantum group in any version.
+//! The list is the provider's own and is not restated here: one fact, one
+//! home (`Cargo.toml`'s `prefer-post-quantum`).
 
 use crate::material::Material;
 use rustls::pki_types::pem::PemObject;
@@ -23,7 +30,7 @@ use std::sync::Arc;
 /// The seat's end: verify the server against the operator CA, and present
 /// the client leaf — the certificate that *is* this seat's identity.
 pub(crate) fn client_config(m: &Material) -> Result<Arc<ClientConfig>, String> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let (chain, key) = identity(&m.chain, &m.key)?;
     let config = ClientConfig::builder_with_provider(provider)
         .with_safe_default_protocol_versions()

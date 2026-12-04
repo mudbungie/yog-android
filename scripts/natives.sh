@@ -39,6 +39,11 @@
 #
 # It is idempotent and cached under `target/natives`: a second run with the
 # same pins rebuilds nothing. Deleting that directory is the whole of "clean".
+# **The pins are part of the cache's name** (bl-12b7): each ABI builds under a
+# directory spelled from the three versions, so a moved pin finds nothing
+# there and builds. It used to be keyed on the ABI alone, and a box that had
+# ever built went on packaging the OLD OpenSSL under a Makefile and a NOTICE
+# naming the new one, with no error anywhere.
 set -euo pipefail
 
 BUSYBOX_VERSION="${BUSYBOX_VERSION:?}"
@@ -134,7 +139,8 @@ confirm_applets() {
 
 build_abi() {
   local abi=$1 triple; triple=$(triple_of "$abi")
-  local work="$cache/$abi" prefix="$cache/$abi/prefix"
+  local work="$cache/$abi/busybox-$BUSYBOX_VERSION-curl-$CURL_VERSION-openssl-$OPENSSL_VERSION"
+  local prefix="$work/prefix"
   mkdir -p "$work" "$prefix"
   export PATH="$BIN:$PATH"
   export ANDROID_NDK_ROOT="$NDK"
