@@ -24,6 +24,13 @@ defect, and the fix is here or in `src/theme.rs`, never on the screen.
    marks what FLOATS — an overlay, the verb sheet, the ask (its frame in the
    attention accent) — and the panel at the head of a transcript. A stroke on
    a thing that floats says what is over what; nothing else is boxed.
+   **Relaxed 2026-12-06 (bl-4c42; operator ruling).** The rule above was inferred
+   from a wish for a modern look and was read more strongly than it was
+   meant. **A control may be bordered**: a button, a field or a chip may wear
+   a `HAIRLINE` wherever that is what makes it read as a thing to press. What
+   stays refused is what the rule was written against — a screen of boxes
+   inside boxes. A bare
+   control is still permitted; neither form is a defect.
 3. **One module.** Every colour, size and gap on the glass is read from
    `src/theme.rs` — the palette as bytes, the state accents, the spacing,
    type and touch scales — through `src/shell/theme.rs`, the one adapter
