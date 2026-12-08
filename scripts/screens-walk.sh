@@ -208,16 +208,6 @@ require_told
 capture told transcript
 relaunch
 
-# 4tq. THE ASK (DESIGN §22 item 8, bl-289f): the transcript seed's queue row
-#      holds a call at the focused conversation, so the box stands on the
-#      prompt line at rest (DESIGN §23 item 4) — the row's words and all six cells, two to a row, with
-#      the keyboard down. The `why` fold on its name line opened, so the
-#      control's decision is on the glass too; relaunched after, so the open
-#      fold is not under the door the next beat taps.
-tap_control ask-why
-capture asked transcript
-relaunch
-
 # 4e2. THE MODEL DROPUP (DESIGN §22 items 2 and 10; operator ruling
 #      2026-10-12): the rule's model door opens its list upward from the
 #      bottom edge, over the prompt line, the cached models at once and a

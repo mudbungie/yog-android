@@ -20,9 +20,8 @@
 //!
 //! - the turn **ended by talking** — an unfinished turn keeps its steps on
 //!   screen, because that is the work in progress the operator came to watch;
-//! - **nothing in it is the show** ([`super::showing`]) — a live tail, an
-//!   unretired tool call or a call parked for the operator makes the whole turn
-//!   the show;
+//! - **nothing in it is the show** ([`super::showing`]) — a live tail or an
+//!   unretired tool call makes the whole turn the show;
 //! - it holds **at least one inference call** — a run of stray entries with no
 //!   model output is not a turn, which is also why the aggregate line can
 //!   never come out empty.

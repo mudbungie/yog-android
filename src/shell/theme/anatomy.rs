@@ -73,32 +73,6 @@ pub(crate) fn line(ui: &egui::Ui, parts: &[(String, egui::Color32)]) -> egui::te
     job
 }
 
-/// **A word and a fold mark, as one line.** The word takes the body face and
-/// the MARK takes the monospace one, which is not a style choice: the
-/// proportional face egui installs has no glyph for `▼` and paints a tofu box
-/// where the fold's open state should be (measured on the emulator, bl-8c94),
-/// while the monospace face the transcript's own toggle already uses has
-/// both. One home for that fact, rather than each screen that wants a fold
-/// mark discovering it again.
-pub(crate) fn marked(
-    ui: &egui::Ui,
-    word: &str,
-    mark: &str,
-    ink: egui::Color32,
-) -> egui::text::LayoutJob {
-    let mut job = line(ui, &[(format!("{word} "), ink)]);
-    job.append(
-        mark,
-        0.0,
-        egui::TextFormat {
-            font_id: egui::TextStyle::Monospace.resolve(ui.style()),
-            color: ink,
-            ..Default::default()
-        },
-    );
-    job
-}
-
 /// **A bubbled block** (STYLE.md, *a block*; DESIGN §23 item 7): `body`
 /// laid on its role's fill at `RADIUS`, the trail's inside its hairline,
 /// padded `S`, the full width — the gutter glyph stands inside it.

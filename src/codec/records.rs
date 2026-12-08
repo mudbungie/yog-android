@@ -13,11 +13,8 @@
 //!
 //! **What is decoded is what this screen paints**, the codec's standing
 //! grow-per-consumer rule (`codec.rs`) spent inside these shapes rather than
-//! across them. Four things ride through unread and each is a decision:
+//! across them. Three things ride through unread and each is a decision:
 //!
-//! - the `agent` answer's **`held`** object — the parked call. §13.7's band
-//!   already answers one, off the attention queue, which is that fact's one
-//!   home; a second reader here would be a second authority for it.
 //! - the `agent` answer's **`nudgeable`, `stoppable`, `stop_children`** —
 //!   the same gates the conversation ROW carries (`codec::conv`), which is
 //!   where `shell::controls` reads them. One fact, one home, again.

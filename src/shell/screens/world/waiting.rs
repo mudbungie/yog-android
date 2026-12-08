@@ -21,9 +21,11 @@
 //!
 //! **What a row says is the server's, painted as it came.** The signals are
 //! its own tokens, carried through as strings on purpose (a table here would
-//! refuse a whole answer the day a ninth signal is minted), and the held
-//! call's sentence crosses unrewritten for REMOTE §8.1's reason — rewriting
-//! it *"would put a different call in front of the operator"*.
+//! refuse a whole answer the day a ninth signal is minted).
+//!
+//! **Nothing here is answered by a verdict** (yog bl-42c7): a conversation
+//! that needs a decision asks in prose, and the reply is typed in the
+//! conversation the row opens.
 
 use eframe::egui;
 
@@ -72,9 +74,6 @@ impl Shell {
             crate::shell::clip::weak(ui, &row.says);
         } else if !row.signals.is_empty() {
             crate::shell::clip::weak(ui, row.signals.join(" · "));
-        }
-        if let Some(held) = &row.held {
-            crate::shell::clip::weak(ui, format!("held · {} · {}", held.tool, held.reason));
         }
         if let Some(flag) = &row.flag {
             crate::shell::clip::weak(ui, format!("flagged · {}", flag.reason));

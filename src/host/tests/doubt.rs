@@ -17,9 +17,9 @@
 //! (its DESIGN §3.8) from the other side.
 
 use super::super::Host;
-use super::{advertised, dispatch, ops, pki, routed, settle, table, unslept, work};
+use super::{advertised, dispatch, ops, pki, routed, serve_turns, settle, table, unslept, work};
 use crate::foot::Foot;
-use crate::test_support::{Turn, material, serve_turns};
+use crate::test_support::{Turn, material};
 use serde_json::{Value, json};
 
 #[test]

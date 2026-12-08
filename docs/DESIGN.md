@@ -197,7 +197,24 @@ meaning changed under a spelling still in use, a field the server newly
 fail-closed, no negotiation. The **edition** is the additive line inside one
 major: a field, a word, an op or a reply kind ships with no bump and is stamped
 in `corpus/shapes.json` with the edition it appeared at. `floor` is the edition
-the current major was cut at (18, for major 19).
+the current major was cut at (18 for major 19; 33 for major 20).
+
+**Major 20 (yog bl-42c7; landed here bl-d560): the `held` keys are removed.**
+The server's capability control has two verdicts, pass and refuse, and no tool
+call parks for an operator: a model that needs a decision asks in prose and is
+answered by a typed reply. What this reader stopped reading, per yog REMOTE
+§3.2's migration note: `held` on the agent row, on the attention and
+acknowledged rows (its `scopes` with it) and on a follow lane's `tools[]`
+entry; the signal word and the mark word `held`; the reply kind `answered`;
+and `released` on the prices reply. What this sender stopped sending: the op
+`answer`. The vendored corpus is the server's at floor 33, and **a retirement
+is a stamp**: `build.rs` computes `EDITION` over field paths and retirements
+alike, as the server does, so a re-vendor that only took things away still
+states the edition it was cut at. One consequence is recorded rather than
+spent: `request/invocations/holding` (edition 32, §18's pushing read) is now
+under the floor, so every server of this major pushes and the serial tool host
+is unreachable from one — bl-407f deletes it, and until then the host suite
+states an edition under the floor explicitly to keep it judged.
 
 **So a newer server of this major is one this seat must go on talking to**, and
 that is the whole reason the reader changed. Four obligations, each landed:
@@ -251,7 +268,7 @@ server)` — is this path stamped at or below the server's edition? — over a
 table `build.rs` compiles from the vendored corpus, holding the **post-floor
 paths only**. That table is EMPTY at a major's own cut and is empty today: a
 path at or below the floor is on every server of this major and can never
-answer anything but yes. The first field a server adds inside major 19 is its
+answer anything but yes. The first field a server adds inside the major is its
 first row, and the control that would have shown that field greys itself
 instead of rendering the reassuring default.
 
@@ -1125,6 +1142,11 @@ closed one states `exit <n>` and claims nothing about it: §5.5 puts no verdict
 on this lane, and a hue read off the number would be this seat deciding what
 an exit code means. The name carries the machine already (§5.1 presents a
 routed tool as `<client>_<tool>`), so *where* a command ran needs no join.
+
+*(The three paragraphs below, on the held transition, are retired with it at
+PROTOCOL 20, bl-d560: the lane's entry carries no `held`, `codec::Tone` is
+back to the wire's six and the catch-all, and no row or band answers a call.
+§13.7's note; kept as the record.)*
 
 **And the one call the window exists for was the one it could not carry**
 (PROTOCOL 18, yog bl-58bb). The window's two entries come off the pair of files
@@ -2495,7 +2517,24 @@ design. That is the honest state — the gate proves the affordance is reachable
 and what the answer looks like is asserted in host tests over the codec and the
 seat instead.
 
-### 13.7 The parked tool call, and the two ways to answer one (bl-b39d)
+### 13.7 The parked tool call, and the two ways to answer one (bl-b39d) — RETIRED (bl-d560)
+
+**Retired at PROTOCOL 20** (operator ruling 2026-12-06; yog bl-42c7; §2.1's
+major-20 paragraph). Tool approvals are removed: the server parks no call, so
+there is nothing to answer by a verdict. Deleted with it, and not replaced:
+`src/codec/hold.rs` (the verdict and scope vocabulary, the `answer` op and its
+`answered` receipt), `src/codec/queue/sentence.rs` (the split of the control's
+sentence), `src/seat/acts/held.rs`, `src/rows/held.rs` and the seventh row
+tone, `held` on the queue row and on the follow window's call, and the ask box
+(`src/ask.rs`, `src/shell/ask.rs`, §22 item 8). **What stands:** the queue is
+still read whole (`src/codec/queue.rs`) and painted as the attention list
+(§13.8), whose rows are asking and flagged conversations — a row is answered
+by a typed reply in the conversation it opens, and cleared by `seen`; while
+the focused conversation has a row in the queue the empty field's hint says it
+is waiting on the operator. The floor pair (`revoke` / `restore`) stays on the
+row menu, and reads as the server now spells it: a revoked conversation's
+calls other than reads are refused in band, never parked. Everything below is
+the record of what was built, kept as written.
 
 **Superseded in part by §22** (bl-bf74): the band's shape and the scope chooser (§22 item 8); the reading of the queue is kept. Where they disagree, §22 wins; this section stays as the record.
 
@@ -3024,10 +3063,11 @@ deliberately **unclamped**, so a context that has outgrown its window reads as
 `140%`. A seat that divided the two figures itself would be re-taking a
 decision upstream took on purpose.
 
-**Four things ride through unread and each is a decision, not an oversight**
-(`codec::records`' own doc is where they are written; this is the summary).
-The `agent` answer's `held` object is the parked call, whose one home is
-§13.7's band off the attention queue; its `nudgeable`/`stoppable`/
+**Three things ride through unread and each is a decision, not an oversight**
+(`codec::records`' own doc is where they are written; this is the summary; a
+fourth, the `agent` answer's `held` object, left the wire at PROTOCOL 20 —
+§13.7's note).
+The `agent` answer's `nudgeable`/`stoppable`/
 `stop_children` are the same gates the conversation ROW carries, which is
 where `shell::controls` reads them; a `step` record's `value` is its `raw`
 read again by a parser, and this seat paints the bytes; and a step row's
@@ -6698,7 +6738,7 @@ is a client of one server (entries are an upstream ask, §13.4).
    gone and its tag is read off the sheet), `switching` (back from the chat),
    `row-menu` inside it, and `started` (`+ new`, keyboard up).
 
-8. *Amended by §23 item 9: the cells offer a pass only at the scopes the held row lists.* **The ask above the field → §13.7's held band, re-shaped as a box above
+8. *Retired by bl-d560 (§13.7's note): no call parks at PROTOCOL 20, so the box and its cells are deleted and nothing stands between the transcript and the prompt line; a queue row is answered by a typed reply. Kept as the record.* *Amended by §23 item 9: the cells offer a pass only at the scopes the held row lists.* **The ask above the field → §13.7's held band, re-shaped as a box above
    the rule.** While the focused conversation asks (`Standing::asking` — the
    queue's read stands), a box framed and named in the attention accent
    stands between the transcript and the rule: one line of the queue row's
@@ -7000,11 +7040,10 @@ earning one.
    directly over the rule; **the live dock** stands on those while anything
    runs (§22 item 9); **the box** — `›`, the field and `send` — stands on
    them, **directly under the transcript**, so the words typed are beside
-   the words they answer; **the ask** stands on the box (§22 item 8), the
-   model's question over the line its answer is typed in. While the draft is
-   a slash line the verb sheet takes the room over the box and the dock and
-   the ask step aside (§22 item 5). Start mode is the same floor with no
-   dock and no ask. A knob's list still opens upward from its door, which
+   the words they answer. *(The ask stood on the box until bl-d560 retired
+   it — §13.7's note.)* While the draft is a slash line the verb sheet takes
+   the room over the box and the dock steps aside (§22 item 5). Start mode
+   is the same floor with no dock. A knob's list still opens upward from its door, which
    now puts it over the box: it is egui's foreground layer anchored to the
    door, as the desktop lays its dropup, it covers the box only while it
    stands, and the native field steps off the glass meanwhile — as it does
@@ -7100,7 +7139,8 @@ earning one.
    (10) go through the same painters, and a control painted elsewhere fails
    the rule in 10.
 
-9. **The held call offers only the scopes the server permits** (lernie
+9. *Retired by bl-d560 with the ask itself (§13.7's note); kept as the
+   record.* **The held call offers only the scopes the server permits** (lernie
    bl-da16; yog REMOTE §9.26, corpus edition 23; amends §22 item 8's six
    cells). The server states on each held row which scopes a pass may take
    (`held.scopes`: `call` alone for a secret or destructive call, all three

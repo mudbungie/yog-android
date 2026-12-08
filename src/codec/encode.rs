@@ -8,7 +8,7 @@
 use serde_json::{Value, json};
 
 use super::{
-    Act, Ask, Gesture, admin, balls, candidates, fleet, fork, hold, offer, pick, row, start, tools,
+    Act, Ask, Gesture, admin, balls, candidates, fleet, fork, offer, pick, row, start, tools,
     workdiff,
 };
 
@@ -172,12 +172,6 @@ fn acted(act: &Act) -> Value {
         Act::Seen { workspace, agent } => {
             json!({ "op": "seen", "workspace": workspace, "agent": agent })
         }
-        Act::Answer {
-            workspace,
-            agent,
-            verdict,
-            scope,
-        } => hold::encode(workspace, agent, verdict.clone(), scope.clone()),
         Act::Stop {
             workspace,
             agent,

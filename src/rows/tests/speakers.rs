@@ -72,7 +72,7 @@ fn a_remark_under_an_open_working_stands_compact() {
         model("003", vec![text("done")]),
     ];
     let open = std::collections::BTreeSet::from([go(&entries)[1].key.clone()]);
-    let rows = crate::rows::rows(&entries, None, crate::rows::AutoExpand::default(), &open);
+    let rows = crate::rows::rows(&entries, crate::rows::AutoExpand::default(), &open);
     let remark = rows.iter().find(|row| row.kind == Kind::Remark);
     assert_eq!(remark.map(|row| row.expanded), Some(false));
     assert_eq!(

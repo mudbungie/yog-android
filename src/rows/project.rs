@@ -140,14 +140,7 @@ pub(super) fn push_entry(entries: &[Entry], entry: &Entry, out: &mut Vec<Row>) {
             tool,
             input,
             exit_code,
-            held,
-        } => out.push(windowed_row(
-            &entry.name,
-            tool,
-            input,
-            *exit_code,
-            held.as_deref(),
-        )),
+        } => out.push(windowed_row(&entry.name, tool, input, *exit_code)),
         EntryKind::Compacted {
             first,
             last,

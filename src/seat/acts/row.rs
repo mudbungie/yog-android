@@ -90,8 +90,7 @@ pub(crate) fn row(seat: &Seat, focus: &Focus, agent: String, act: RowAct) -> Pos
 /// up in the conversation's transcript, a flag's mark on its own row, and a
 /// retarget's mark on the records screen, which paints what the `agent` read
 /// answers. **The floor pair still cannot**, and saying so is the only honest
-/// answer available: which floor stands rides the `agent` answer's `held`
-/// object, which that screen decodes nothing of (§13.11's first ride-through).
+/// answer available: no read this seat makes states which floor stands.
 /// **What the floor came out as, when it is not what was asked for.** Only
 /// one of the two ever happens in practice — a restore under a still-revoked
 /// ancestor — and it is exactly the case the server refuses to lie about, so
@@ -120,8 +119,7 @@ fn settles(act: &RowAct) -> &'static str {
              re-reads it."
         }
         RowAct::Revoke | RowAct::Restore => {
-            "No read this seat makes says which floor stands — it rides the `agent` \
-             answer's held call, which the records screen decodes nothing of. Nothing \
+            "No read this seat makes says which floor stands. Nothing \
              was killed either way: the conversation keeps running, keeps its branch \
              and keeps reading, and what a floor changes is how its NEXT tool call is \
              adjudicated."

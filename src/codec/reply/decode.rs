@@ -16,8 +16,8 @@ use super::super::start;
 use super::super::tools::{capture_of, invocation_of};
 use super::super::trail;
 use super::super::{
-    admin, balls, candidates, clients, conv, files, hold, lineages, offer, records, transcript,
-    workdiff, ws,
+    admin, balls, candidates, clients, conv, files, lineages, offer, records, transcript, workdiff,
+    ws,
 };
 use super::Reply;
 
@@ -99,7 +99,6 @@ pub fn decode(v: &Value) -> Result<Result<Reply, String>, String> {
         "acked" => Reply::Acked,
         "acknowledged" => Reply::Acknowledged(rows(o, queue::row)?),
         "trail-cleared" => Reply::TrailCleared,
-        "answered" => Reply::Answered(hold::answered_of(o)?),
         "floored" => Reply::Floored {
             standing: bool_of(o, "standing")?,
         },

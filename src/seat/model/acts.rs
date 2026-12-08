@@ -82,17 +82,6 @@ impl Model {
         self.say(Say::Nudge);
     }
 
-    /// **Answer the parked tool call** in the focused conversation (§13.7,
-    /// bl-b39d). The subject is the focus and not a row: answering is what an
-    /// operator does after reading what the call is about to do, which is a
-    /// thing only the transcript screen shows.
-    ///
-    /// Not idempotent and never re-sent: the queue read that no longer carries
-    /// the call is what settles a lost one (`seat::acts::held`).
-    pub fn answer(&self, verdict: crate::codec::Verdict, scope: crate::codec::Scope) {
-        self.say(Say::Answer(verdict, scope));
-    }
-
     /// **Mint an offer for the next device** (REMOTE §15.1, §13.18) in the
     /// focused workspace, under `name` and at `grade`. Never re-sent: the
     /// pending offers say whether it landed (`seat::acts::offer`).

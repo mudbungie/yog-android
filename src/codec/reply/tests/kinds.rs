@@ -72,16 +72,6 @@ fn every_answer_names_its_own_kind() {
         (Reply::Roles(Vec::new()), "roles"),
         (Reply::Search(crate::codec::Found::default()), "search"),
         (Reply::Attention(Vec::new()), "attention"),
-        (
-            Reply::Answered(crate::codec::Answered {
-                tool_use: "toolu_1".into(),
-                tool: "Bash".into(),
-                verdict: crate::codec::Verdict::Hold,
-                scope: crate::codec::Scope::Call,
-                advanced: false,
-            }),
-            "answered",
-        ),
         (Reply::Floored { standing: true }, "floored"),
         (Reply::Ops(Vec::new()), "ops"),
         (Reply::Acked, "acked"),

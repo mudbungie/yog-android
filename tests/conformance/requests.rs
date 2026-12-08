@@ -26,7 +26,6 @@ pub const REQUESTS: &[(&str, Expect)] = &[
     ("ack", Reads),
     ("advertise", Reads),
     ("agent", Reads),
-    ("answer", Reads),
     ("approve", Reads),
     ("arm", Reads),
     ("assign", Reads),

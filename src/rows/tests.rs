@@ -15,7 +15,6 @@ mod call;
 mod census;
 mod compaction;
 mod folds;
-mod held;
 mod labels;
 mod speakers;
 mod split;
@@ -31,7 +30,7 @@ const THOUGHT: &str = "sonnet-9 (thinking)";
 
 /// Project under the shipped defaults: the conversation open, machinery shut.
 fn go(entries: &[Entry]) -> Vec<Row> {
-    rows(entries, None, AutoExpand::default(), &BTreeSet::new())
+    rows(entries, AutoExpand::default(), &BTreeSet::new())
 }
 
 /// Project with both knobs open — every step row on screen, aggregates too.
@@ -41,7 +40,7 @@ fn go_open(entries: &[Entry]) -> Vec<Row> {
         others: true,
         fold: true,
     };
-    rows(entries, None, auto, &BTreeSet::new())
+    rows(entries, auto, &BTreeSet::new())
 }
 
 /// The always-visible labels, in order — what the operator actually reads.
@@ -143,18 +142,12 @@ fn streaming(name: &str, thinking: &str, text: &str) -> Entry {
 /// The follow window's own row: a call the record has not committed yet
 /// (REMOTE §5.5), which `crate::live` mints and nothing on the wire spells.
 fn windowed(tool: &str, input: &str, exit_code: Option<i64>) -> Entry {
-    parked(tool, input, exit_code, None)
-}
-
-/// The same row with the capability control's reason on it (PROTOCOL 18).
-fn parked(tool: &str, input: &str, exit_code: Option<i64>, held: Option<&str>) -> Entry {
     entry(
         &format!("window/{tool}"),
         EntryKind::Windowed {
             tool: tool.to_string(),
             input: input.to_string(),
             exit_code,
-            held: held.map(str::to_owned),
         },
     )
 }

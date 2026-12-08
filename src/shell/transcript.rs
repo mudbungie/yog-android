@@ -36,17 +36,7 @@ impl Shell {
             .map(|row| row.root_id.clone())
             .collect();
         self.tabs.prune(workspace, &known, agent);
-        // **Which call is parked is the server's answer, never a reading
-        // taken here** (§13.7): the queue read names it, and the projection
-        // marks the row it already committed rather than guessing from a
-        // tool call with no result.
-        let parked = crate::codec::queue::held_at(&snap.queue, workspace, agent);
-        let painted = rows(
-            &snap.transcript,
-            parked.as_ref(),
-            self.knobs.auto(),
-            &self.folds,
-        );
+        let painted = rows(&snap.transcript, self.knobs.auto(), &self.folds);
         let lines = crate::rows::lines(&painted, &self.folds);
         let facts =
             crate::panel::conversation(&snap.conversations, agent, workspace, &snap.transcript);
@@ -71,27 +61,27 @@ impl Shell {
             // §4.45 item 3): the rule takes the bottom edge, the banner line
             // over it (§22 item 2) and the live dock on those while anything
             // runs (§22 item 9); the box stands on them, directly under the
-            // transcript, so the words typed are beside the words answered;
-            // and the ask stands on the box (§22 item 8), the model's
-            // question over the line its answer is typed in. **No bar** (§22
+            // transcript, so the words typed are beside the words answered.
+            // **No bar** (§22
             // item 1): the top line carries `≡` and `+` (§24 item 3), the
             // rule the name, and back is the platform's — with nothing
             // standing it leaves the app (§24 item 2).
             self.rule(ui, snap);
             // **The sheet takes the whole room over the box** (§22 item 5):
-            // the dock and the ask step aside while the draft is a slash
-            // line, or the sheet is four rows over a six-cell box.
+            // the dock steps aside while the draft is a slash line.
             let slashing = crate::verbs::slashing(&self.composer);
             if !slashing {
                 self.dock(ui, snap);
             }
-            let asking = crate::ask::asking(&snap.queue, workspace, agent).is_some();
+            // **A conversation in the queue is waiting on a typed reply**
+            // (yog bl-42c7): the hint says so, and the box is the answer.
+            let asking = snap
+                .queue
+                .iter()
+                .any(|row| row.workspace == workspace && row.agent == agent);
             let hint = crate::draft::hint(None, asking);
             if let Some(taken) = self.compose(ui, snap, &hint, &["message"]) {
                 self.deposit(snap, taken);
-            }
-            if !slashing {
-                self.asked(ui, snap);
             }
             ui.add_space(4.0);
             ui.with_layout(egui::Layout::top_down(egui::Align::LEFT), |ui| {

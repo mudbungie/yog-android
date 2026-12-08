@@ -60,8 +60,8 @@ const ERROR: Rgb = [255, 108, 132];
 /// colours, no seventh). Each wears one accent and nothing else wears it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum State {
-    /// Asking for the operator: waiting on you, a parked call held for an
-    /// answer, a queue entry, the attention mark. Green.
+    /// Asking for the operator: waiting on you, a queue entry, the attention
+    /// mark. Green.
     Attention,
     /// Doing work: a tool call running, a foot executing, a step in flight.
     /// Blue, and the brand.
@@ -104,9 +104,7 @@ pub fn accent(state: State) -> Rgb {
 
 /// The wire's row tone (REMOTE §11) read as a state. `Good` is a result that
 /// came back and is done, which is rest; `Live` is the streaming tail, which
-/// is inference; `InFlight` is a tool running, which is work; `Held` is a call
-/// parked for an answer, which is the one thing on this glass that is asking
-/// for you. The two ink tones are the ink scale, not a state at all.
+/// is inference; `InFlight` is a tool running, which is work. The two ink tones are the ink scale, not a state at all.
 pub fn tone(tone: &Tone) -> Rgb {
     match tone {
         Tone::Plain => INK,
@@ -120,7 +118,6 @@ pub fn tone(tone: &Tone) -> Rgb {
         Tone::Bad => accent(State::Error),
         Tone::Live => accent(State::Inference),
         Tone::InFlight => accent(State::Working),
-        Tone::Held => accent(State::Attention),
     }
 }
 

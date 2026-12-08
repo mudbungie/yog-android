@@ -14,7 +14,6 @@
 
 use super::files::Listing;
 use super::follow::Stream;
-use super::hold::Answered;
 use super::pick::{ProviderRow, RoleRow};
 use super::queue::QueueRow;
 use super::search::Found;
@@ -122,7 +121,7 @@ pub enum Reply {
     /// reads; only the flag has a receipt of its own.
     Flagged,
     /// **The decision queue** (yog §8.5): every conversation waiting on the
-    /// operator, each carrying the parked call this seat answers (§13.7).
+    /// operator (§13.8).
     Attention(Vec<QueueRow>),
     /// **Every ball this seat can see** (DESIGN §13.9), one row apiece.
     Balls(Vec<balls::BallRow>),
@@ -237,9 +236,6 @@ pub enum Reply {
     /// The receipt a truncation earns — nothing again, for the same reason:
     /// the trail read after it is what says the trail is gone.
     TrailCleared,
-    /// **What an answer landed on** (§8.6): the call, the verdict, and whether
-    /// the branch was driven on after it.
-    Answered(Answered),
     /// **The floor that stands over the conversation now** (§8.6) — re-derived
     /// by the server after the write, never an echo of what was asked: a
     /// restore under a still-revoked ancestor leaves the conversation floored,

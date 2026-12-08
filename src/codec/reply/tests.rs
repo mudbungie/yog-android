@@ -240,7 +240,7 @@ fn the_acknowledgement_carries_the_queue_that_remains() {
     let row = json!({ "workspace": "home", "agent": "a9", "display": "d",
                       "state": "live", "uncertain": false, "signals": [],
                       "says": "", "preview": "p", "age_secs": 3, "pending": 0,
-                      "held": null, "failure": null, "flag": null });
+                      "failure": null, "flag": null });
     let frame = json!({ "ok": true, "kind": "acknowledged", "workspace": "home",
                         "agent": "a1", "rows": [row] });
     let acknowledged = decode(&frame).unwrap().unwrap();

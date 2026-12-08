@@ -24,7 +24,7 @@
 //! **`clear-trail` is the first armed control in this app** (§13.2's *tap is
 //! the act* has an exception at last). Every gesture the seat had until now
 //! kept what it acted on: an interrupt keeps what is committed, a stop leaves
-//! the transcript, a refused call stays parked. This one DISCARDS a durable
+//! the transcript. This one DISCARDS a durable
 //! record, and the record is the thing every other recovery sentence in this
 //! client points at (REMOTE §9.8). The arm is two taps on one control, spelled
 //! in the control's own label rather than in a dialog: a phone's back gesture

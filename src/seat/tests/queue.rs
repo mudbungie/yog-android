@@ -20,7 +20,7 @@ fn queue() -> Vec<u8> {
             "rows": [{ "workspace": "home", "agent": "a9", "display": "d",
                        "state": "stopped", "uncertain": false,
                        "signals": ["mail"], "says": "has mail queued", "preview": "p", "age_secs": 5,
-                       "pending": 2, "held": null, "failure": null,
+                       "pending": 2, "failure": null,
                        "flag": null }] })
     .to_string()
     .into_bytes()
@@ -170,7 +170,7 @@ fn the_remainder_is_decoded_and_replaces_nothing() {
             vec![acknowledged(json!([{ "workspace": "home", "agent": "b1",
                 "display": "d", "state": "live", "uncertain": false,
                 "signals": [], "says": "", "preview": "", "age_secs": 1,
-                "pending": 0, "held": null, "failure": null, "flag": null }]))],
+                "pending": 0, "failure": null, "flag": null }]))],
             vec![super::ws_named("away")],
         ],
         vec![Turn::Feed(frames)],

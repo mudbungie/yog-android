@@ -19,7 +19,6 @@ pub const REPLIES: &[(&str, Expect)] = &[
     ("acknowledged", Reads),
     ("advertised", Reads),
     ("agent", Reads),
-    ("answered", Reads),
     ("applied", Reads),
     ("approved", Reads),
     ("armed", Reads),

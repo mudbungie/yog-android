@@ -86,10 +86,6 @@ pub(crate) struct Shell {
     /// **The open set** (DESIGN §23 item 2): which conversations were
     /// focused this run, what the tab strip paints. Per run, like a fold.
     pub(crate) tabs: crate::tabs::Tabs,
-    /// **Whether the ask's `why` is open** (§22 item 8, §13.7, bl-8c94):
-    /// the control's decision about the parked call, folded away so the box
-    /// says one line about it. A fold, and no more durable than one.
-    pub(crate) why: bool,
     /// **Which proposal the admin screen's settle addresses** (§13.17) — the
     /// id off the row that was tapped. `ball`'s twin, and navigation for its
     /// reason exactly.
@@ -231,7 +227,6 @@ impl Shell {
             armed: false,
             ball: None,
             step: None,
-            why: false,
             proposal: None,
             from: None,
             destination: None,

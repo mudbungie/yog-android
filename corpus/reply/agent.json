@@ -15,17 +15,11 @@
       "display": "pennant",
       "display_only": true,
       "flight": "tools",
-      "held": {
-        "reason": "unconfined",
-        "tool": "Bash",
-        "tool_use_id": "toolu_1"
-      },
       "kind": "agent",
       "marks": [
         "notified",
         "budget-exhausted",
         "conflicted",
-        "held",
         "abandoned"
       ],
       "nudgeable": false,
@@ -111,6 +105,6 @@
       "tip": ""
     }
   ],
-  "protocol": 19,
+  "protocol": 20,
   "shape": "agent"
 }

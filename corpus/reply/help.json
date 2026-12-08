@@ -300,7 +300,7 @@
           "verb": "price"
         },
         {
-          "detail": "Writes the one number this whole world's priced spend must stay under, or deletes it with `off`. At or over it, no new conversation is started anywhere and every running one parks at its next tool call — a hold, never a kill, so no uncommitted work is lost — until the number moves. It needs a price table to mean anything: with none, nothing is bounded. Raising it back over the world's spend, or removing it, releases every conversation the ceiling parked, and only those — a floor's park or a policy hold is untouched — and the reply says how many woke as `released`. A literal 0 is the hard stop that starts nothing new. A negative or unreadable figure is refused.",
+          "detail": "Writes the one number this whole world's priced spend must stay under, or deletes it with `off`. At or over it, no new conversation is started anywhere and every running one has its tool calls refused in band — never a kill, so no uncommitted work is lost — until the number moves. It needs a price table to mean anything: with none, nothing is bounded. Raising it back over the world's spend, or removing it, lets the next call through; a conversation that stopped on the refusal is prompted again. A literal 0 is the hard stop that starts nothing new. A negative or unreadable figure is refused.",
           "summary": "set the world's spend ceiling in USD, or remove it",
           "surface": "control",
           "usage": "/ceiling <usd> | /ceiling off",
@@ -335,22 +335,15 @@
           "verb": "decline"
         },
         {
-          "detail": "Answers the invocation the capability boundary parked before it ran. `pass` lets it through, `refuse` declines it — the model is told the decision stands, and told not to retry it, rephrase it or reach the same outcome another way — and `hold` keeps it parked even if the policy later would have passed it. The call is read from the conversation's own hold mark, so nothing is typed and nothing can be spent by a different call. `--scope` says how far the answer stands. Left off it settles that one call, which is the safe reading and the one you get without thinking about it. `--scope conversation` settles the whole CLASS of the held call — the same tool at the same reach — for this conversation and everything below it; `--scope workspace` settles that class for every conversation here. A wider answer is how you stop being asked eleven times about one narrow tool. Answer the same scope again to change it, and `/revoke` suspends every standing answer, which is how you take one back. A destructive or credential-reaching call takes the bare form only: those are decided for the call in front of you, never for calls to come. Passing or refusing then drives the conversation on (`litany advance`), which is what actually lifts the hold: the control is asked again and now finds your answer. Nothing here stops the agent. Refuses when nothing is held there.",
-          "summary": "release, decline or keep parked the tool call held at this conversation",
-          "surface": "control",
-          "usage": "/answer pass | hold | refuse [--scope call | conversation | workspace]",
-          "verb": "answer"
-        },
-        {
-          "detail": "Stops letting the selected conversation act on its own: from its next tool call, everything but a read waits for you — the same park a held call already makes, applied to all of them. **A read is what the call does, not which tool it is**: every invocation is classified on what it reaches, so `bash` running `ls`, `cat` or `echo` is a read and still runs, while the same `bash` writing outside its worktree, reaching the network or touching credentials parks. It keeps running, keeps its branch and keeps reading, so nothing is lost and nothing is killed. It covers the conversation and everything below it, including children it has not spawned yet. Anything the policy already refuses stays refused, and a call you pass with `/answer` still goes through. It also **suspends every standing answer** (bl-94a5): a class you released for this conversation or this workspace comes back to you one call at a time, which is both the point of a revoke and the way to take a standing release back. `/restore` gives the approval back.",
-          "summary": "take away this conversation's tool auto-approval, and its descendants'",
+          "detail": "Stops letting the selected conversation act: from its next tool call, everything but a read is refused in band, and the model is told to ask you in prose rather than rephrase the call. **A read is what the call does, not which tool it is**: every invocation is classified on what it reaches, so `bash` running `ls`, `cat` or `echo` is a read and still runs, while the same `bash` writing outside its worktree, reaching the network or touching credentials is refused. It keeps its branch and keeps reading, so nothing is lost and nothing is killed. It covers the conversation and everything below it, including children it has not spawned yet. Nothing waits for an approval: there is no call to release, and `/restore` is the way to let it act again.",
+          "summary": "refuse everything but a read on this conversation, and its descendants",
           "surface": "control",
           "usage": "/revoke",
           "verb": "revoke"
         },
         {
-          "detail": "Lifts a floor `/revoke` put on the selected conversation: its calls are adjudicated by the ordinary policy again, from its next one. It drives nothing — a conversation parked at a held call is released by answering that call (`/answer pass`), which is the thing you are looking at when it is waiting. If an ancestor is still revoked, the conversation stays floored under it, and the reply says so rather than claiming a restore it did not make.",
-          "summary": "give this conversation's tool auto-approval back",
+          "detail": "Lifts a floor `/revoke` put on the selected conversation: its calls are adjudicated by the ordinary policy again, from its next one. It drives nothing — prompt or nudge the conversation to have it carry on. If an ancestor is still revoked, the conversation stays floored under it, and the reply says so rather than claiming a restore it did not make.",
+          "summary": "let this conversation act again",
           "surface": "control",
           "usage": "/restore",
           "verb": "restore"
@@ -582,6 +575,6 @@
       ]
     }
   ],
-  "protocol": 19,
+  "protocol": 20,
   "shape": "help"
 }

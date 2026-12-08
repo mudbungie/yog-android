@@ -85,15 +85,8 @@ fn aimed() -> Vec<Case> {
                 );
             }),
         ),
-        // The capability boundary's three (§13.7, bl-b39d). The answer is the
-        // one act here whose settling read is the QUEUE — a call that was
-        // answered is a call the next queue read no longer carries — and the
-        // floor pair is the second group that must say no read here shows it.
-        Case(
-            "answer",
-            "The conversation's queue row says whether the call is still parked",
-            Box::new(|m: &Model| m.answer(crate::codec::Verdict::Pass, crate::codec::Scope::Call)),
-        ),
+        // The floor pair (§13.7, bl-b39d): the group that must say no read
+        // here shows which floor stands.
         Case(
             "revoke",
             "No read this seat makes says which floor stands",

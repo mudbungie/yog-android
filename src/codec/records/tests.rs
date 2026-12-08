@@ -33,7 +33,7 @@ fn the_conversation_reads_what_it_states_and_nothing_it_does_not() {
 fn the_servers_own_renderings_cross_as_it_wrote_them() {
     let mut said = object(&bare());
     said.insert("flight".to_owned(), json!("tools"));
-    said.insert("marks".to_owned(), json!(["held"]));
+    said.insert("marks".to_owned(), json!(["notified"]));
     said.insert(
         "strip".to_owned(),
         json!({ "class": "tools", "facts": "Bash · 5s" }),
@@ -49,7 +49,7 @@ fn the_servers_own_renderings_cross_as_it_wrote_them() {
     );
     let head = super::agent_of(&said).unwrap();
     assert_eq!(head.flight, "tools");
-    assert_eq!(head.marks, vec!["held".to_owned()]);
+    assert_eq!(head.marks, vec!["notified".to_owned()]);
     assert_eq!(head.strip.as_deref(), Some("Bash · 5s"));
     assert_eq!(
         head.seats.first().map(|seat| seat.doing.clone()),

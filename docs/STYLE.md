@@ -21,8 +21,7 @@ defect, and the fix is here or in `src/theme.rs`, never on the screen.
    tints only under a thumb. The one stroke that remains is the brand focus
    ring on the field that holds the caret. **Amended by DESIGN §22
    (bl-bf74), the desktop's one exception adopted:** a `HAIRLINE` frame
-   marks what FLOATS — an overlay, the verb sheet, the ask (its frame in the
-   attention accent) — and the panel at the head of a transcript. A stroke on
+   marks what FLOATS — an overlay, the verb sheet — and the panel at the head of a transcript. A stroke on
    a thing that floats says what is over what; nothing else is boxed.
    **Relaxed 2026-12-06 (bl-4c42; operator ruling).** The rule above was inferred
    from a wish for a modern look and was read more strongly than it was
@@ -67,7 +66,7 @@ the state, never the hue.
 
 | state | colour | bytes | covers |
 |---|---|---|---|
-| `Attention` | green | `110 222 148` | asking for you: waiting on the operator, a parked call held for an answer, a queue entry, the attention mark on a row or a workspace |
+| `Attention` | green | `110 222 148` | asking for you: waiting on the operator, a queue entry, the attention mark on a row or a workspace |
 | `Working` | blue | `96 168 255` | doing work: a tool call running, a foot executing, a step in flight. **The brand** — the focus ring, the send, the operator's own words |
 | `Inference` | purple | `196 140 255` | the model is generating: the streaming tail, a turn in inference |
 | `Annotation` | orange | `255 170 92` | high salience, neither working nor failed: an operator note, an interrupt, a host that restored its own set, a reply in doubt, a warning a screen must say |
@@ -90,12 +89,6 @@ picture and not a state.
 `good` is done and so is `Rest`; `bad` is `Error`; `live` is the streaming
 tail and so `Inference`; `in-flight` is a tool running and so `Working`;
 `plain` and `weak` are the ink scale, not a state.
-
-**One row tone is the seat's own and no wire token spells it**: a tool call
-the capability control has PARKED is `Attention`, because it is asking for you
-(DESIGN §7, PROTOCOL 18). A conversation row never asks for it — a row tone
-says what a conversation is doing, and a parked call is a thing inside one —
-so it lives beside the six rather than in the wire's table.
 
 **A step's framing reads onto them too** (`theme::framing`, REMOTE §4.4): a
 step still being written is *a step in flight* and so `Working`; one an
@@ -145,9 +138,8 @@ is `RADIUS 10`; a speaker's rule is `RULE 3` wide.
 **The shape, whole** (DESIGN §22, bl-bf74 — the desktop's Hermes shape at a
 phone's width; **§24 puts a `TOUCH`-tall top line over the transcript — `☰` at its left end, the tab strip from the first tab, `+` at its right — moves the workspace and the mark off the rule into the drawer, and makes the drawer the one place every surface that is not about the focused conversation is opened from; §23 adds the tab strip over the transcript from the second open conversation, the drawer swipe, the bubbles, the told sentence on a long press and the settings overlay, and item 4 lays the floor in the desktop's order**): the chat is the home screen; the transcript fills it; from
 the floor, bottom-up, stand the status rule at the bottom edge, the banner
-line and the dock over it while they have something to say, the prompt line
-directly under the transcript, and the ask on the prompt line while the
-conversation asks. Everything else is an
+line and the dock over it while they have something to say, and the prompt line
+directly under the transcript. Everything else is an
 overlay, asked for by a tap on the rule or on `›`, and closed by its name line
 or the back gesture.
 
@@ -217,119 +209,7 @@ scroll: `settings` as a row, then the seat panel's lines in `INK_WEAK` with
 the mark at the left in a `TOUCH`-square seat and the update offer in the
 brand. Every row and chip is `RAISED` under a thumb.
 
-**The ask** (`ask`): the overlay's box with its frame and name line in the
-attention accent, laid out directly above the prompt line: the name
-line `it is asking` with `why +` at its other end, the held line in the
-attention accent under it, the row's other words one line each in their
-inks, then the choices as numbered cells two to a row, each `TOUCH` tall and
-half the width, their words wrapping to a second line rather than eliding,
-`RAISED` under a thumb; `1. seen` alone when nothing is parked.
-
-**The top line and the tab strip** (`tabs`; DESIGN §23 item 2, §24 item 3): one `TOUCH`-tall row over
-the transcript — `☰` in `INK` in a `TOUCH`-square seat at its left end (U+2630, the icon face's; `≡` is tofu in the proportional family), `+`
-in the brand in one at its right, the strip between them standing from the
-first open conversation and scrolling sideways, `new conversation on
-<workspace>` in `INK_WEAK` in its place in start mode; a tab is its name at `BODY` with `S` of air either side, the
-asking `?` before it in the attention accent, the focused one in `INK` over
-a brand hairline and the rest in `INK_WEAK`, `×` in `INK_FAINT` as its own
-seat after it; the `RAISED` wash while a thumb is on either.
-
-**The dock** (`dock`): one `TOUCH`-tall row on the rule, under the prompt
-line, `+ N running ·
-<name>` in `INK_WEAK` with the count in the working accent; unfolded, one row
-apiece beneath the head, name in `INK`, state in its ink, age in `INK_WEAK`.
-
-**The panel at the head** (`chat::panel`): a `SURFACE` card with a
-`HAIRLINE` frame and `RADIUS` corners, `M` across and `S` down inside, one
-fact a line — the name in `INK`, the rest in `INK_WEAK`, the long ones behind
-`+`; the seat's card the same, the update offer in the brand.
-
-**The bar** (DESIGN §13.2; **since §22, only on the whole-window surfaces** —
-the configuration surface, the foot's screen and the enrollment screens): the
-mark, the back control, the title in `HEADING` ink. No fill, no rule under it;
-the gap below it is the boundary.
-
-**A row** (`shell::theme::row`) — any list's line: full width, `TOUCH` tall,
-its words at the left edge plus `M`, vertically centred, elided at the
-width it has. Bare ground at rest; `RAISED` under a thumb; a `HAIRLINE`
-under it. Its words may carry more than one ink in one line — the name in
-`INK`, a count in `INK_WEAK`, a mark in an accent — and that ordering is the
-hierarchy. Never a `Button`: a button centres its text, which is how a list
-read as two alignments.
-
-**A threaded row** (the conversation list, DESIGN §13.20): the row above, at
-its own indent, its lines elided against the width it has — the first line
-(name, mark, stamp) in the row's tone, every line after it in `INK_WEAK` —
-with the connector rails in `INK_FAINT`. No fill at rest, no stroke ever.
-
-**A block** (the transcript, DESIGN §7; **gutter since §22 item 4; bubbled by role since §23 item 7** — the operator's turn on the brand's tint, a trail on the ground inside a hairline, intermediate prose on `SURFACE`, the final prose on `RAISED`, each at `RADIUS` with the gutter glyph inside it):
-aligned, guttered, bubbled. Every block starts at the same left edge
-with its glyph in the gutter — `›` in the brand for the operator, `¦` in
-`INK_WEAK` for the model, `·` in `INK_WEAK` for a peer, a tool's answer or the
-machinery — then who spoke in their weight (§3) on a line of its own, with
-no colon: `user` (or `op`) for the operator, the model id for a model's
-prose, `<model id> (thinking)` for its reasoning (DESIGN §23 item 15) — and
-the body wraps at the width it has, in `INK`. A finished thought or
-intermediate response on a trail is one `<who> · <first line>` line in
-`INK_WEAK`, elided, its `+` at the end; a finished call is its line with
-`✔`/`✖` and one weak line of output under it (DESIGN §23 item 6). A turn's calls stand under one fold head `+ tool calls (N)` in
-`INK_WEAK`, each on a painted stem (the threaded row's rails) with `•` in the
-brand, `✔` in `INK_WEAK` or `✖` in the error accent; a `HAIRLINE` parts
-turns. A tool row's state is its words' ink; a folded one's
-preview is dimmed ink, so *there is more* reads before the fold glyph does;
-an unfolded tool answer is in the code face (`MONO`).
-
-**The composer** (DESIGN §13.2; **retired by §22 — the prompt line above
-replaces it**): a `SURFACE` field with no stroke at rest and
-the brand ring when it holds the caret, resting at `TOUCH` and **growing to
-its cap only while it holds the caret** (bl-0691); beside it the send, its
-word in the brand and centred in its own box like every other control's.
-**The field is a platform `EditText`** (bl-8bbb) and is dressed from these
-same tokens through `shell::theme::skin`, which is this file's one adapter
-wearing its other face: packed ARGB and device pixels where egui takes a
-`Color32` and points. The ring it wears while focused is one point wide — the
-most a boundary may be (§2) — because what a focused field changes is the
-brand, never the weight.
-
-**The controls band** (DESIGN §13.2, bl-0691; **retired by §22 item 10** —
-its stops are verbs, its selectors and knobs are the model overlay's rows):
-ONE band of chips under the
-composer, `TOUCH` tall, holding every conversation-level control — the stop
-acts under the server's own gates, the tuning pair, and the two selectors.
-Its width is divided by `shell::place::row` rather than equally: a chip that
-names a verb keeps the width of its own words, and the two selectors take
-what is left and elide inside it, because a model name is as long as a
-provider chose to make it. Its words are `SMALL` — the one place in this app
-where a control's are, because six controls at body size leave the selectors
-nothing to say a name in — and its chips are padded at the `S` step rather
-than the `M` one. Each shows the VALUE it holds in `INK` and its own name in
-`INK_WEAK` when it holds none, and goes `INK_FAINT` where the provider's row
-does not offer the setting (bl-809d). **A dark chip here is still a target**:
-its reason is a sentence and not two words, so the tap is what says it, in
-`Annotation` ink on the line above the band (bl-0691).
-
-**A control** — a button, a selector, a toggle (**every one carries its help sentence since §23 item 10**: a long press opens it in the overlay's box above the control, `INK` at `BODY`, until the next tap): `SURFACE` fill, no stroke,
-`RADIUS` corners, `TOUCH` tall, its words in `INK`. Pressed or open it is
-`RAISED`. Armed (a two-tap irreversible act, DESIGN §13.8) its words are the
-attention accent, because an armed control is asking you. Disabled, its
-words are `INK_FAINT` and it stays on the glass.
-
-**A banner** — a sentence about what just happened (**since §22, in the
-rule's state slot**, and a tap puts it down): the
-state's accent as ink, no fill, no box. An error is `Error` ink; a note is
-`Annotation` ink; nothing about the shape changes with the state.
-
-**The held band** (DESIGN §13.7; **retired by §22 item 8 — the ask above
-replaces it**): the three rows a parked call stands on,
-directly under the composer. One line in the attention accent saying what is
-held and which class the control put it in, with a `why` chip beside it that
-opens the control's own decision above the line; then the scope chips; then
-the verdict chips. Both control rows are bands of chips (below), so neither
-can lose a control off the glass. **The call's input is never in this band** —
-a tool's JSON belongs on the transcript row that carries the call, not between
-the message field and the answers.
-
-**A band of chips** (the workspace bar, the admin foot, the ask's cells —
+**A band of chips** (the workspace bar, the admin foot —
 never the rule, whose knobs are doors; `shell::theme::chip`): a band `TOUCH` tall divided EQUALLY
 among its controls, so the count of controls is a fact the layout cannot
 lose (DESIGN §13.14) — each chip a `SURFACE` block with `RADIUS` corners, its

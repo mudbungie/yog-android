@@ -42,7 +42,11 @@ use crate::transport::Wire;
 /// **The edition at which a server pushes** (REMOTE §5.8.1:
 /// `request/invocations/holding` is stamped 32). Below it the server would
 /// read `holding` as an unknown key and the read as serial.
-const PUSHES: u32 = 32;
+///
+/// **It is under the floor of major 20** (33, `crate::ledger::FLOOR`), so
+/// every server this host can dial pushes; the gate and the serial read behind
+/// it are bl-407f's to delete.
+pub(super) const PUSHES: u32 = 32;
 
 /// The first rest after a channel breaks, and the floor the series returns to.
 /// It is short because the ordinary case is a blip that is over by the time it

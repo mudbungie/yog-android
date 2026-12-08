@@ -56,11 +56,9 @@ const GAP: f32 = 0.0;
 /// seat makes can name, so it would be an item that cannot fire (`codec::row`,
 /// bl-99fd).
 ///
-/// **The floor pair is here and the answer is not** (§13.7, bl-b39d). Revoking
-/// a conversation's tool auto-approval needs nothing typed and nothing read —
-/// it is standing policy on a conversation, this menu's exact class — while
-/// answering a parked call means READING the call first, so it lives on the
-/// transcript screen where the call is (`controls/held.rs`).
+/// **The floor pair is here** (§13.7, bl-b39d). Stopping a conversation from
+/// acting needs nothing typed and nothing read — it is standing policy on a
+/// conversation, this menu's exact class.
 fn roster() -> [RowAct; 5] {
     [
         RowAct::Interrupt {

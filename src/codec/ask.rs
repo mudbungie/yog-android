@@ -48,9 +48,7 @@ pub enum Ask {
     /// straight back as one rather than resolved through anything.
     Search { text: String },
     /// **The decision queue** (yog §8.5): every conversation waiting on the
-    /// operator. This seat reads it for the parked tool call each row may
-    /// carry — the one thing on the wire that must be *answered* rather than
-    /// noticed — and paints that where the answer is given (DESIGN §13.7).
+    /// operator, painted as the attention list (DESIGN §13.8).
     Attention,
     /// **Every ball this seat can see** (yog §8.5, DESIGN §13.9), with the
     /// workspace holding each. It names no workspace, which is the fact that

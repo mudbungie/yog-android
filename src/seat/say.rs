@@ -73,9 +73,6 @@ pub(super) enum Say {
     StopTurn(bool),
     /// Re-prompt the focused conversation from where it stands.
     Nudge,
-    /// **Answer the tool call parked at the focused conversation** (§13.7):
-    /// release it, decline it, or keep it parked.
-    Answer(crate::codec::Verdict, crate::codec::Scope),
     /// **One act on a NAMED conversation** (§13.5): the agent the row's menu
     /// was opened on, and which of the three it fired. One command for the
     /// group because they are one gesture — the roster has one home, and it

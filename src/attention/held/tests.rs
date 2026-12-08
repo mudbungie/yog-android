@@ -51,7 +51,7 @@ fn frame(rows: &[(&str, &str)]) -> Vec<u8> {
         .map(|(workspace, agent)| {
             serde_json::json!({ "workspace": workspace, "agent": agent, "display": agent,
                 "state": "quiescent", "uncertain": false, "signals": ["notify"], "says": "",
-                "preview": "", "age_secs": 1, "pending": 0, "held": null, "failure": null,
+                "preview": "", "age_secs": 1, "pending": 0, "failure": null,
                 "flag": null })
         })
         .collect();
@@ -102,7 +102,6 @@ fn blank() -> QueueRow {
         preview: String::new(),
         age_secs: 0,
         pending: 0,
-        held: None,
         failure: None,
         flag: None,
     }

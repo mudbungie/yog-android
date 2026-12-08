@@ -155,11 +155,11 @@ pub(super) fn response(ui: &mut egui::Ui) {
     stem(ui, left, top, said.rect.center().y, None);
 }
 
-/// A step's ink: a state's accent while it is the show (held, running) or
+/// A step's ink: a state's accent while it is the show (running) or
 /// failed, weak ink at rest — how a call ended is its mark, not a hue.
 fn ink(ui: &egui::Ui, row: &Row) -> egui::Color32 {
     match row.tone {
-        Tone::Held | Tone::InFlight | Tone::Live | Tone::Bad => super::tone_hue(ui, &row.tone),
+        Tone::InFlight | Tone::Live | Tone::Bad => super::tone_hue(ui, &row.tone),
         _ => rgb(theme::INK_WEAK),
     }
 }

@@ -144,7 +144,6 @@ pub(in crate::seat) fn post(seat: &Seat, focus: &Focus, say: Say) -> Fold {
         Say::Fleet(act) => said(acts::fleet(seat, &focus, act)),
         Say::StopTurn(children) => said(acts::stop(seat, &focus, children)),
         Say::Nudge => said(acts::nudge(seat, &focus)),
-        Say::Answer(verdict, scope) => said(acts::answer(seat, &focus, verdict, scope)),
         Say::Row(agent, act) => said(acts::row(seat, &focus, agent, act)),
     }
 }

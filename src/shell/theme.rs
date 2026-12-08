@@ -195,6 +195,6 @@ mod door;
 /// Every control tells on a long press (§23 item 10).
 pub(crate) mod told;
 
-pub(crate) use anatomy::{bubbled, chip, line, marked, row, share};
+pub(crate) use anatomy::{bubbled, chip, line, row, share};
 pub(crate) use control::{button, button_if, button_led, check, pick, slider, word};
 pub(crate) use door::{PAD, door, run, wants, wide};

@@ -62,8 +62,8 @@ fn main() -> Result<(), Box<dyn Error>> {
 /// * `FLOOR` — the edition the current major was cut at. Every path stamped at
 ///   or below it is on every server of this major, so nothing about it is worth
 ///   asking.
-/// * `EDITION` — the newest stamp in the vendored corpus, which is what this
-///   build states in its own §3 preface. Computed, never stored: a corpus that
+/// * `EDITION` — the newest stamp in the vendored corpus, a field path's or a
+///   retirement's, which is what this build states in its own §3 preface. Computed, never stored: a corpus that
 ///   grows a field says so by carrying its stamp.
 /// * `STAMPS` — the post-floor paths only, `(shape, path, edition)`. Everything
 ///   at or below the floor is left out because it can never answer anything
@@ -99,7 +99,21 @@ fn ledger(root: &Path) -> Result<String, Box<dyn Error>> {
                 .or_insert(stamp);
         }
     }
-    let edition = stamps.values().copied().max().unwrap_or(floor);
+    // **A retirement is a stamp too** (yog REMOTE §3.2): the server computes
+    // its edition over field paths AND retirements, so a re-vendor that only
+    // took things away still states the edition it was cut at.
+    let retired = record
+        .get("retired")
+        .and_then(serde_json::Value::as_object)
+        .into_iter()
+        .flat_map(serde_json::Map::values)
+        .filter_map(serde_json::Value::as_u64);
+    let edition = stamps
+        .values()
+        .copied()
+        .chain(retired)
+        .max()
+        .unwrap_or(floor);
     let mut rows = String::new();
     for ((shape, path), stamp) in stamps.iter().filter(|(_, stamp)| **stamp > floor) {
         writeln!(rows, "    ({shape:?}, {path:?}, {stamp}),")?;

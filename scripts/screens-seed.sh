@@ -236,37 +236,8 @@ if depth in ("conversations", "transcript", "running"):
         # **The conversation's own row** (bl-a7ec), which the pass reads
         # beside the transcript and the rule paints its spend and `context N%`
         # from. The corpus's first answer states both; it is re-addressed at
-        # the conversation this seed opened, the queue row's treatment below.
+        # the conversation this seed opened.
         body["agent"] = dict(frame("agent"), agent=row["root_id"])
-        # **The parked tool call** (DESIGN §13.7): the capability band paints
-        # only where the server says a call is held, so the walk seeds the
-        # server's own queue answer with its one held row addressed at the
-        # conversation this seed opened. Re-addressed and not re-written: the
-        # row is the corpus's, and only the two keys that name a conversation
-        # are moved onto the ones this cache is focused at — the same thing
-        # the running seed does to the two stop gates.
-        #
-        # The transcript seed only: the running seed's `headed` beat is the
-        # panel at the transcript's head, and an ask box standing over the
-        # rule scrolls it off the glass. Its queue stays the corpus's own,
-        # addressed elsewhere.
-        if depth == "transcript":
-            queue = frame("attention")
-            held = dict(queue["rows"][0], workspace=workspace,
-                        agent=body["focus"]["agent"])
-            # **Two words re-written, and why** (bl-c9ea): the corpus's
-            # held reason is the bare class (`writes`), a sentence yog's
-            # control never writes — it always writes `<tool> <input>
-            # classified <class> (<evidence>)` (REMOTE §8.1) — so the box's
-            # folded line could never show its class on the walk. And the
-            # row's last words (`p`) are set to this transcript's own, so
-            # the unfolded box reads as the conversation it stands over.
-            held["held"] = dict(held["held"], reason=(
-                'Bash {"command": "cargo test --all"} classified writes '
-                "(cargo builds into the workspace)"))
-            held["preview"] = "run the tests too"
-            queue["rows"] = [held]
-            body["attention"] = queue
 with open(out, "w") as fh:
     json.dump(body, fh)
 PY

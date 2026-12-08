@@ -7,12 +7,13 @@
 //! `crate::transport::Wire`'s, and the redial half of it is `redial.rs`.
 
 use super::super::{Host, SUPERSEDED};
+use super::serve_many;
 use super::{
     advertised, host_against, ops, pki, routed, settle, slow_dispatch, stopped, table, unslept,
     work,
 };
 use crate::foot::Foot;
-use crate::test_support::{material, serve_many};
+use crate::test_support::material;
 use serde_json::json;
 
 #[test]

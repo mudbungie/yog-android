@@ -14,21 +14,10 @@
             "at": "2026-01-01T00:00:00Z",
             "reason": "please look at this one"
           },
-          "held": {
-            "reason": "Bash {\"command\":\"curl x\"} classified open-world (reaches the network)",
-            "scopes": [
-              "call",
-              "conversation",
-              "workspace"
-            ],
-            "tool": "Bash",
-            "tool_use": "toolu_1"
-          },
           "pending": 2,
           "preview": "p",
-          "says": "parked a tool invocation for your answer — /answer pass|refuse; has mail queued and no driver taking it; was flagged for a look, with a reason",
+          "says": "has mail queued and no driver taking it; was flagged for a look, with a reason",
           "signals": [
-            "held",
             "mail",
             "flagged"
           ],
@@ -42,7 +31,6 @@
           "display": "Dun",
           "failure": null,
           "flag": null,
-          "held": null,
           "pending": 0,
           "preview": "",
           "says": "",
@@ -54,6 +42,6 @@
       ]
     }
   ],
-  "protocol": 19,
+  "protocol": 20,
   "shape": "attention"
 }

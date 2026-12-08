@@ -13,7 +13,7 @@ mod stopping;
 use super::{Health, Host, Nap, Standing};
 use crate::codec::{Capture, Tool};
 use crate::foot::Foot;
-use crate::test_support::{material, mint_ca, mint_leaf, scratch, serve_many};
+use crate::test_support::{Turn, material, mint_ca, mint_leaf, scratch, serve_at};
 use serde_json::{Value, json};
 use std::time::Duration;
 
@@ -80,6 +80,36 @@ fn routed(id: &str) -> Vec<u8> {
     json!({ "ok": true, "kind": "routed", "invocation": id })
         .to_string()
         .into_bytes()
+}
+
+/// **The edition of a server that does not push** — one under `holding`'s
+/// stamp, which is what this suite's ordinary stand-in states.
+///
+/// No server of major 20 is this old: the major was cut at 33. It is stated
+/// here, explicitly and under the floor, only because the serial read is still
+/// in the crate and this is what keeps it judged until bl-407f deletes it and
+/// this constant.
+const BELOW: u32 = super::serve::PUSHES - 1;
+
+/// `test_support::serve_turns`, at [`BELOW`].
+fn serve_turns(
+    dir: &std::path::Path,
+    ca: &str,
+    leaf: &str,
+    turns: Vec<Turn>,
+) -> (String, std::thread::JoinHandle<Vec<Vec<u8>>>) {
+    serve_at(dir, ca, leaf, BELOW, turns)
+}
+
+/// `test_support::serve_many`, at [`BELOW`].
+fn serve_many(
+    dir: &std::path::Path,
+    ca: &str,
+    leaf: &str,
+    scripts: Vec<Vec<Vec<u8>>>,
+) -> (String, std::thread::JoinHandle<Vec<Vec<u8>>>) {
+    let turns = scripts.into_iter().map(Turn::Answer).collect();
+    serve_turns(dir, ca, leaf, turns)
 }
 
 fn host_against(scripts: Vec<Vec<Vec<u8>>>) -> (Host, std::thread::JoinHandle<Vec<Vec<u8>>>) {

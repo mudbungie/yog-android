@@ -233,9 +233,7 @@ pub(super) fn tone_hue(ui: &egui::Ui, tone: &crate::codec::Tone) -> egui::Color3
         // reading and a second accent would claim a knowledge this build has
         // not got.
         Tone::Weak | Tone::Unknown(_) => ui.visuals().weak_text_color(),
-        Tone::Good | Tone::Bad | Tone::Live | Tone::InFlight | Tone::Held => {
-            super::theme::tone(tone)
-        }
+        Tone::Good | Tone::Bad | Tone::Live | Tone::InFlight => super::theme::tone(tone),
     }
 }
 

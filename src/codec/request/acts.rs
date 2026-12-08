@@ -31,15 +31,6 @@ pub(super) fn act(op: &str, o: &Map<String, Value>) -> Result<Act, String> {
             workspace: str_of(o, "workspace")?,
             agent: str_of(o, "agent")?,
         },
-        "answer" => {
-            let (workspace, agent, verdict, scope) = super::super::hold::decode(o)?;
-            Act::Answer {
-                workspace,
-                agent,
-                verdict,
-                scope,
-            }
-        }
         "stop" => Act::Stop {
             workspace: str_of(o, "workspace")?,
             agent: str_of(o, "agent")?,

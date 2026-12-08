@@ -42,7 +42,6 @@ pub mod files;
 pub mod fleet;
 pub mod follow;
 pub mod fork;
-pub mod hold;
 pub mod lineages;
 pub mod login;
 pub mod offer;
@@ -75,13 +74,12 @@ pub(crate) use fields::unknown as unknown_label;
 pub use files::{FileRow, Files, Listing, Preview};
 pub use fleet::FleetAct;
 pub use follow::{Call, Stream};
-pub use hold::{Answered, Scope, Verdict};
 pub use lineages::Lineage;
 pub use login::{LoginLine, LoginView};
 pub use offer::{OfferAct, OfferRow, Offered, Pending, Settle};
 pub use pick::{Effort, ProviderRow, RoleRow};
 pub use proposals::{Proposal, Staged};
-pub use queue::{Folded, Held, QueueRow, folded};
+pub use queue::QueueRow;
 pub use records::{
     Agent, Card, Context, Framing, Governing, Log, Mail, Notch, Orphan, Rail, Record, Records,
     SeatRow, Step, StepRow, Steps, ToolRecord,
@@ -145,19 +143,6 @@ pub enum Act {
         workspace: String,
         agent: String,
         act: RowAct,
-    },
-    /// **Answer the tool call parked at a conversation** (yog §8.6, DESIGN
-    /// §13.7). The subject is the conversation and never the call: the server
-    /// reads the held mark itself at fire time, so this gesture cannot be
-    /// spent on a call that is no longer the one held.
-    Answer {
-        workspace: String,
-        agent: String,
-        verdict: Verdict,
-        /// How far this answer stands (PROTOCOL 18, `codec::hold`): the held
-        /// call, its class for this conversation and its descent, or that
-        /// class for the workspace.
-        scope: Scope,
     },
     /// **Set a role's reasoning level** (REMOTE §9.4, bl-dfbb) — how much
     /// reasoning its model calls request. `None` is `off`: the absence of a

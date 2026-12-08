@@ -29,9 +29,9 @@
 # `config/<name>` heads, both already read by the records screen — so the act
 # hangs on that screen's foot, addressed at a picked point (DESIGN §13.16).
 
-# The held tool call's three — answer, revoke, restore — were here, and are
-# gone: the capability band answers the parked call on the transcript screen
-# and the floor pair rides the row menu (DESIGN §13.7, bl-b39d).
+# The capability family's three — answer, revoke, restore — were here, and are
+# gone: the floor pair rides the row menu (DESIGN §13.7, bl-b39d), and `answer`
+# left the wire at PROTOCOL 20 (yog bl-42c7, bl-d560) — no call parks.
 
 # --- Work review from the glass is whole (bl-5a56) --------------------------
 # Nothing of it is on this ledger. `files` has a screen of its own one depth

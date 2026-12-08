@@ -5,7 +5,6 @@
       "ceiling": 25,
       "kind": "prices",
       "ok": true,
-      "released": 2,
       "rows": [
         {
           "cache_read": 0.3,
@@ -36,6 +35,6 @@
       "rows": []
     }
   ],
-  "protocol": 19,
+  "protocol": 20,
   "shape": "prices"
 }

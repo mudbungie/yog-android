@@ -1,10 +1,15 @@
 {
   "deprecated": [],
-  "floor": 18,
-  "protocol": 19,
+  "floor": 33,
+  "protocol": 20,
   "retired": {
+    "reply/acknowledged/rows/[]/held/scopes": 33,
+    "reply/answered": 33,
+    "reply/attention/rows/[]/held/scopes": 33,
     "reply/doctor/rendezvous": 27,
     "reply/enrolled": 27,
+    "reply/prices/released": 33,
+    "request/answer": 33,
     "request/enroll": 27
   },
   "shapes": {
@@ -29,13 +34,6 @@
         "/rows/[]/flag/reason:string": 12,
         "/rows/[]/flag:null": 12,
         "/rows/[]/flag:object": 12,
-        "/rows/[]/held/reason:string": 12,
-        "/rows/[]/held/scopes/[]:string": 23,
-        "/rows/[]/held/scopes:array": 23,
-        "/rows/[]/held/tool:string": 12,
-        "/rows/[]/held/tool_use:string": 12,
-        "/rows/[]/held:null": 12,
-        "/rows/[]/held:object": 12,
         "/rows/[]/pending:number": 12,
         "/rows/[]/preview:string": 12,
         "/rows/[]/says:string": 12,
@@ -72,10 +70,6 @@
         "/display_only:bool": 3,
         "/failure:string": 3,
         "/flight:string": 3,
-        "/held/reason:string": 3,
-        "/held/tool:string": 3,
-        "/held/tool_use_id:string": 3,
-        "/held:object": 3,
         "/kind:string": 3,
         "/marks/[]:string": 3,
         "/marks:array": 3,
@@ -110,18 +104,6 @@
         "/strip:object": 3,
         "/tip:string": 3,
         ":object": 3
-      }
-    },
-    "reply/answered": {
-      "signature": {
-        "/advanced:bool": 18,
-        "/kind:string": 18,
-        "/ok:bool": 18,
-        "/scope:string": 18,
-        "/tool:string": 18,
-        "/tool_use:string": 18,
-        "/verdict:string": 18,
-        ":object": 18
       }
     },
     "reply/applied": {
@@ -159,13 +141,6 @@
         "/rows/[]/flag/reason:string": 12,
         "/rows/[]/flag:null": 12,
         "/rows/[]/flag:object": 12,
-        "/rows/[]/held/reason:string": 12,
-        "/rows/[]/held/scopes/[]:string": 23,
-        "/rows/[]/held/scopes:array": 23,
-        "/rows/[]/held/tool:string": 12,
-        "/rows/[]/held/tool_use:string": 12,
-        "/rows/[]/held:null": 12,
-        "/rows/[]/held:object": 12,
         "/rows/[]/pending:number": 12,
         "/rows/[]/preview:string": 12,
         "/rows/[]/says:string": 12,
@@ -452,7 +427,6 @@
         "/stream/thinking:string": 18,
         "/stream:object": 18,
         "/tools/[]/exit_code:number": 18,
-        "/tools/[]/held:string": 18,
         "/tools/[]/input:string": 18,
         "/tools/[]/tool:string": 18,
         "/tools/[]/tool_use:string": 18,
@@ -655,7 +629,6 @@
         "/ceiling:number": 19,
         "/kind:string": 19,
         "/ok:bool": 19,
-        "/released:number": 19,
         "/rows/[]/cache_read:number": 19,
         "/rows/[]/cache_write:number": 19,
         "/rows/[]/input:number": 19,
@@ -1090,16 +1063,6 @@
         "/op:string": 1,
         "/workspace:string": 1,
         ":object": 1
-      }
-    },
-    "request/answer": {
-      "signature": {
-        "/agent:string": 18,
-        "/op:string": 18,
-        "/scope:string": 18,
-        "/verdict:string": 18,
-        "/workspace:string": 18,
-        ":object": 18
       }
     },
     "request/approve": {

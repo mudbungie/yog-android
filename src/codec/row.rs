@@ -60,15 +60,14 @@ pub enum RowAct {
     /// row on the ops trail and a mark on this conversation's own row, which
     /// is the read that settles it here.
     Flag { reason: String },
-    /// **Take away this conversation's tool auto-approval** (yog §8.6, DESIGN
-    /// §13.7), and its descendants' — including children it has not spawned
-    /// yet. From its next call, everything but a read waits for an answer. It
+    /// **Stop letting this conversation act** (yog §8.6, DESIGN §13.7), and
+    /// its descendants — including children it has not spawned yet. From its
+    /// next call, everything but a read is refused in band. It
     /// keeps running, keeps its branch and keeps reading: standing policy, not
     /// a kill, which is what puts it in this menu rather than behind an arming.
     Revoke,
     /// **Give it back.** The ordinary policy adjudicates again from the next
-    /// call. It drives nothing — a conversation parked at a held call is
-    /// released by answering that call — and where an ancestor is still
+    /// call. It drives nothing, and where an ancestor is still
     /// revoked the conversation stays floored under it, which the receipt says
     /// rather than claiming a restore it did not make.
     Restore,

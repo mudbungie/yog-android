@@ -21,6 +21,16 @@
 /// changes meaning: the framing, the envelope, or what a spelling already in
 /// use is taken to say.
 ///
+/// **20 is the first break taken under the major rule** (yog bl-42c7; landed
+/// here bl-d560). The capability control has two verdicts and parks nothing,
+/// so the four `held` keys left replies this seat reads — the agent row, the
+/// two queue replies' rows and the follow lane's tool entry — and with them
+/// went the op `answer`, the reply kind `answered`, `held/scopes` and the
+/// prices reply's `released`. The corpus floor is 33. Every decoder, act and
+/// surface the entries below describe for a parked call is deleted
+/// (`codec::hold`, the held row, the ask box); those entries are kept as the
+/// history they are (DESIGN §2.1, §13.7's retirement note).
+///
 /// **19, and the ledger below is now HISTORY** (yog REMOTE §3.2, bl-e598;
 /// landed here bl-93cd). The number went 13 → 18 in one week, and four of
 /// those five bumps carried nothing but additions — each costing three
@@ -112,9 +122,8 @@
 /// was the thing it was waiting for, and on a foot lane every call to a
 /// non-shell tool is held. Its **presence** is the status, the discipline
 /// `exit_code` already carries on the same entry
-/// (`codec::follow::window`), and the row it becomes wears the attention
-/// accent — the one state on this glass that means *asking for you*
-/// (`rows::windowed`, `docs/STYLE.md` §3).
+/// (`codec::follow::window`), and the row it became wore the attention
+/// accent. *(Removed at 20.)*
 ///
 /// And `reply/steps` rows gained a fourth `framing` word, **`in_flight`**: the
 /// step being written right now, told apart from the one an interrupt cut.
@@ -134,7 +143,7 @@
 /// *wider* is the reading nobody may reach by accident. This seat reads it back
 /// off the receipt rather than assuming what it sent, and offers it as a
 /// chooser above the three verdicts, defaulted narrow and reset whenever the
-/// parked call changes (`codec::hold`, DESIGN §13.7).
+/// parked call changes (DESIGN §13.7). *(Retired at 20.)*
 ///
 /// And every shape carrying a **`prepared` body gained `role`** (yog bl-9ced)
 /// — four of them, `reply/prepared`, `request/prompt`, `reply/fanned` and

@@ -4,9 +4,9 @@
 //! this is the policy that wraps it.
 
 use super::super::{Health, Host, Nap};
-use super::{advertised, dispatch, ops, pki, routed, settle, table, work};
+use super::{advertised, dispatch, ops, pki, routed, serve_many, serve_turns, settle, table, work};
 use crate::foot::Foot;
-use crate::test_support::{Turn, material, serve_many, serve_turns};
+use crate::test_support::{Turn, material};
 use serde_json::json;
 use std::sync::mpsc;
 use std::time::Duration;
@@ -120,7 +120,7 @@ fn a_refusal_of_the_follow_read_waits_out_this_devices_own_predecessor() {
     let refusal = json!({ "ok": false, "error": "client \"phone\" already holds a parked read" })
         .to_string()
         .into_bytes();
-    let (address, _served) = crate::test_support::serve_turns(
+    let (address, _served) = serve_turns(
         &dir,
         "ca",
         "server",

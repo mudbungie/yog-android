@@ -74,9 +74,9 @@ pub struct Envelopes {
     /// with the options because it is the same per-workspace fact, so a
     /// resumed seat's controls are seeded before the wire answers.
     pub roles: Option<Value>,
-    /// **The decision queue** (§13.7, bl-b39d): the parked tool call the
-    /// ask answers (§22 item 8), kept so a resumed seat paints one it already
-    /// knew about instead of no box at all.
+    /// **The decision queue** (§13.8): the conversations waiting on the
+    /// operator, kept so a resumed seat paints the ones it already knew about
+    /// instead of an empty list.
     ///
     /// **It rides beside the depths rather than inside them, and pairs with
     /// nothing.** Every other envelope here is paintable only under the focus

@@ -32,13 +32,12 @@
 
 use std::collections::BTreeSet;
 
-use crate::codec::{Entry, Held};
+use crate::codec::Entry;
 
 mod blocks;
 mod build;
 mod call;
 mod compacted;
-mod held;
 mod project;
 mod trail;
 mod turns;
@@ -52,8 +51,7 @@ pub use trail::{Before, Line, Part, compact, glyph, lines, mark};
 /// spells six of these for a conversation row ([`crate::codec::Tone`]) and two
 /// near-identical enums in one crate drift within a week. A locally derived
 /// hue and a decoded one mean the same thing to the shell, so they are the
-/// same type — including `Held`, the seventh, which no wire token spells and
-/// which only this projection ever asks for.
+/// same type.
 pub use crate::codec::Tone;
 
 /// The two auto-state knobs: whether a class expands on its own. The defaults
@@ -137,8 +135,7 @@ pub enum Kind {
     /// A trail's fold head: a finished turn's rollup, or [`lines`]' own head
     /// over a run of steps that did not roll up.
     Trail,
-    /// A call no result has met on this read: running, held, or the follow
-    /// window's.
+    /// A call no result has met on this read: running, or the follow window's.
     Call,
     /// **A call met with its result on one row** (lernie bl-eb4e): the call's
     /// name and the head of its input, the result as the payload.
@@ -196,23 +193,10 @@ pub struct Row {
 /// the caller's override set, where membership *flips* a row's auto-state, so
 /// an empty set means "everything as configured".
 ///
-/// `parked` is the call the capability boundary is holding at this
-/// conversation, when it is holding one (`codec::queue::held_at`). It is a
-/// PARAMETER and not a reading taken here, for §8's reason at the one site
-/// where getting it wrong authorises an action: a tool call with no result is
-/// either a parked call or a driver that died, and this seat must never guess
-/// between them. The mark happens before the rollup, so a turn holding a
-/// parked call is the show and keeps its steps on screen ([`turns`]).
-///
 /// A [`BTreeSet`] and not a hash set: the projection is re-run every frame and
 /// its output is asserted line for line by the suite, so a deterministic
 /// iteration order costs nothing and buys a test that cannot flake.
-pub fn rows(
-    entries: &[Entry],
-    parked: Option<&Held>,
-    auto: AutoExpand,
-    folds: &BTreeSet<String>,
-) -> Vec<Row> {
+pub fn rows(entries: &[Entry], auto: AutoExpand, folds: &BTreeSet<String>) -> Vec<Row> {
     let mut flat = Vec::new();
     let mut steps = Vec::new();
     let mut usage = Vec::new();
@@ -223,9 +207,6 @@ pub fn rows(
             steps.push(turns::step_of(&entry.kind, block));
             usage.push(turns::usage_of(&entry.kind));
         }
-    }
-    if let Some(parked) = parked {
-        held::mark(entries, &mut flat, parked);
     }
     let mut out = turns::group(&flat, &steps, &usage, auto, folds);
     for row in &mut out {
@@ -249,17 +230,11 @@ fn expanded_for(row: &Row, auto: AutoExpand, overridden: bool) -> bool {
     auto_on != overridden
 }
 
-/// Is this row **the show right now** — the live tail, a tool call no result
-/// has retired yet, or (since PROTOCOL 18) a call parked for the operator?
-/// Already said by the tone the projection gave it, so this stays the query it
-/// always was rather than becoming a field.
-///
-/// A held call joins the two in-flight tones rather than sitting with the
-/// resting rows because the fold is where the command it wants an answer about
-/// is: a row that is asking for you, folded shut, asks for an answer to
-/// something the operator cannot see.
+/// Is this row **the show right now** — the live tail, or a tool call no
+/// result has retired yet? Already said by the tone the projection gave it, so
+/// this stays the query it always was rather than becoming a field.
 fn showing(row: &Row) -> bool {
-    matches!(row.tone, Tone::Live | Tone::InFlight | Tone::Held)
+    matches!(row.tone, Tone::Live | Tone::InFlight)
 }
 
 #[cfg(test)]

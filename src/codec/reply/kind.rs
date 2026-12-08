@@ -65,7 +65,6 @@ impl Reply {
             Self::Acked => "acked",
             Self::Acknowledged(_) => "acknowledged",
             Self::TrailCleared => "trail-cleared",
-            Self::Answered(_) => "answered",
             Self::Floored { .. } => "floored",
         }
         .to_owned()

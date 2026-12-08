@@ -53,10 +53,8 @@ pub(super) fn deep() -> Focus {
 pub(super) fn queue() -> Value {
     json!({ "ok": true, "kind": "attention",
             "rows": [{ "workspace": "home", "agent": "a1", "display": "d",
-                       "state": "stopped", "uncertain": false, "signals": ["held"], "says": "parked",
+                       "state": "stopped", "uncertain": false, "signals": ["mail"], "says": "has mail",
                        "preview": "", "age_secs": 3, "pending": 0,
-                       "held": { "tool": "Bash", "tool_use": "toolu_1",
-                                 "reason": "writes" },
                        "failure": null, "flag": null }] })
 }
 
@@ -93,14 +91,9 @@ fn a_stored_pass_reads_back_as_the_snapshot_it_was() {
         ("$4.00", 2)
     );
     assert_eq!(snap.error, None);
-    // **The queue rides back too** (§13.7): a resumed seat paints a parked
-    // call it already knew about instead of an empty band.
-    assert_eq!(
-        crate::codec::queue::held_at(&snap.queue, "home", "a1")
-            .unwrap()
-            .tool,
-        "Bash"
-    );
+    // **The queue rides back too** (§13.8): a resumed seat paints the row
+    // it already knew was waiting instead of an empty list.
+    assert_eq!(snap.queue[0].says, "has mail");
 }
 
 /// **The queue pairs with nothing, and that is the point** (§13.7). Every

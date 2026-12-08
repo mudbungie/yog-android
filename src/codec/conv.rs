@@ -79,24 +79,12 @@ pub enum Flight {
     Unknown(String),
 }
 
-/// The §11 row tone, in the words the seats share — **six of which the wire
-/// spells, and one of which it never will**.
+/// The §11 row tone, in the words the seats share.
 ///
 /// [`TONES`] is the wire's whole table and it has six entries; a seventh word
 /// a frame carries becomes [`Tone::Unknown`], which the theme paints in
 /// resting ink — the one reading that is neither the nearest hue nor a lost
-/// row. [`Tone::Held`] is the seat's own: a call the capability control has
-/// parked (REMOTE §5.5's `held`, yog bl-58bb) is *asking for the operator*,
-/// which is the one state `docs/STYLE.md` §3 names that no conversation row
-/// ever asks for — a row tone says what a conversation is DOING, and a parked
-/// call is a thing inside one.
-///
-/// It is a seventh variant here rather than a second enum beside this one for
-/// the reason `crate::rows` re-exports this type at all: a locally derived hue
-/// and a decoded one mean the same thing to the shell, and two tone
-/// vocabularies in one crate drift within a week. The asymmetry is real and it
-/// is stated where it can be checked — the table, not the enum, is what the
-/// wire is read against.
+/// row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Tone {
     Plain,
@@ -105,8 +93,6 @@ pub enum Tone {
     Bad,
     Live,
     InFlight,
-    /// **Parked for the operator.** Never decoded: no wire token maps here.
-    Held,
     /// A hue word a newer server spells and this build does not.
     Unknown(String),
 }

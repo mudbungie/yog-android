@@ -128,7 +128,6 @@ fn window_entry(call: &Call) -> Entry {
             tool: call.tool.clone().unwrap_or_else(|| call.tool_use.clone()),
             input: call.input.clone().unwrap_or_default(),
             exit_code: call.exit_code,
-            held: call.held.clone(),
         },
     }
 }
