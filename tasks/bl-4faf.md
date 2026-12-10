@@ -1,7 +1,8 @@
 +++
 title = "Phone mirror of lernie's 2026-12-04 chat rulings: no ask box, an unanswered working never folds, a running turn says what it is doing, an opened call shows its whole input"
 created = 1796444023
-updated = 1796444023
+updated = 1796880931
+claimant = "Bagpipes-phone"
 priority = 2
 root_commit = "b8421205e882caeadc666ccff26464e4e0f60dda"
 +++
