@@ -62,7 +62,7 @@ pub(super) fn step(ui: &mut egui::Ui, row: &Row, last: bool) -> bool {
     let left = ui.max_rect().left();
     let code = matches!(row.kind, Kind::Call | Kind::Answered | Kind::Result);
     let compact = crate::rows::compact(row);
-    let foldable = !row.body.is_empty() || compact.is_some();
+    let foldable = !row.body.is_empty() || !row.input.is_empty() || compact.is_some();
     let unfolded = foldable && row.expanded;
     let words = match compact {
         Some(line) if !unfolded => line,
@@ -108,30 +108,50 @@ pub(super) fn step(ui: &mut egui::Ui, row: &Row, last: bool) -> bool {
     let line = ui.ctx().fonts_mut(|fonts| fonts.row_height(&font));
     let elbow = hit.rect.center().y - line * (runs.len() as f32 - 1.0) / 2.0;
     if unfolded {
+        // **A call's card carries its whole input above its output**
+        // (bl-4faf; lernie bl-8b6a, bl-81d0): the head is elided, so opened —
+        // or in flight — the card says everything that ran, the input as
+        // written in `INK`, each other field in weak ink, wrapped.
+        for (at, said) in row.input.iter().enumerate() {
+            let hue = if at == 0 { theme::INK } else { theme::INK_WEAK };
+            mono(ui, said, rgb(hue));
+        }
         let said = if row.body.is_empty() {
             &row.preview
         } else {
             &row.body
         };
-        ui.horizontal_top(|ui| {
-            ui.add_space(GUTTER * 2.0);
-            if code {
-                crate::shell::clip::copyable(
-                    ui,
-                    egui::Label::new(
-                        egui::RichText::new(said).text_style(egui::TextStyle::Monospace),
-                    )
-                    .wrap(),
-                    said,
-                );
-            } else {
+        if code && !said.is_empty() {
+            let plain = ui.visuals().text_color();
+            mono(ui, said, plain);
+        } else if !said.is_empty() {
+            ui.horizontal_top(|ui| {
+                ui.add_space(GUTTER * 2.0);
                 super::body(ui, said);
-            }
-        });
+            });
+        }
     }
     let bottom = ui.cursor().min.y;
     stem(ui, left, top, elbow, (!last).then_some(bottom));
     hit.clicked() && foldable
+}
+
+/// **A card's line in the code face**, at the step's inset, wrapped and
+/// copyable.
+fn mono(ui: &mut egui::Ui, said: &str, hue: egui::Color32) {
+    ui.horizontal_top(|ui| {
+        ui.add_space(GUTTER * 2.0);
+        crate::shell::clip::copyable(
+            ui,
+            egui::Label::new(
+                egui::RichText::new(said)
+                    .text_style(egui::TextStyle::Monospace)
+                    .color(hue),
+            )
+            .wrap(),
+            said,
+        );
+    });
 }
 
 /// **The `response` elbow**: a stem down into the word, in weak ink.

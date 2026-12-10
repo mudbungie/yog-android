@@ -40,6 +40,38 @@ pub(super) fn head(name: &str, input: &str) -> String {
     format!("{name}({said})")
 }
 
+/// **A call's whole input** (bl-4faf; lernie bl-8b6a, bl-81d0), what an
+/// opened call's card shows above its output with nothing elided. Operator
+/// ruling 2026-12-04: *when expanded I don't get to see the whole command.
+/// I'd like to be shown the full "what ran".* An object holding a string is
+/// its first string value as written — real newlines, not JSON escapes —
+/// then one `key: value` for each other key, the value compact JSON; any
+/// other JSON is pretty-printed; input that is not JSON is itself. An input
+/// of one key is its words alone, and no input is nothing.
+pub(super) fn whole(input: &str) -> Vec<String> {
+    if input.is_empty() {
+        return Vec::new();
+    }
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(input) else {
+        return vec![input.to_owned()];
+    };
+    let map = value.as_object();
+    let words = map.and_then(|map| {
+        map.iter()
+            .find_map(|(key, value)| value.as_str().map(|said| (key, said)))
+    });
+    match (map, words) {
+        (Some(map), Some((lead, said))) => std::iter::once(said.to_owned())
+            .chain(
+                map.iter()
+                    .filter(|(key, _)| *key != lead)
+                    .map(|(key, value)| format!("{key}: {value}")),
+            )
+            .collect(),
+        _ => vec![format!("{value:#}")],
+    }
+}
+
 /// **The result that met this call on this read**: its content and whether it
 /// failed. Byte equality on an opaque id — the shape is the provider's and
 /// this seat assumes nothing about it.

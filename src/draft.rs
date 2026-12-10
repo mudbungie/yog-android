@@ -38,15 +38,16 @@ pub const CAP: f32 = 132.0;
 pub const SAY: &str = "say it";
 
 /// **What the empty field says**: in start mode (`start`, the workspace a
-/// conversation would begin on) that it begins one there; while the
-/// conversation asks, that it is waiting on the operator; else [`SAY`].
+/// conversation would begin on) that it begins one there; else [`SAY`].
+/// **It says nothing of asking** (bl-4faf, lernie bl-81d0): the field looks
+/// and hints the same whether or not the conversation is in the queue — the
+/// attention count and the transcript's own rows say that it waits.
 #[must_use]
-pub fn hint(start: Option<&str>, asking: bool) -> String {
-    match (start, asking) {
-        (Some(workspace), _) => format!("begin a conversation on {workspace}"),
-        (None, true) => "it is waiting on you".to_owned(),
-        (None, false) => SAY.to_owned(),
-    }
+pub fn hint(start: Option<&str>) -> String {
+    start.map_or_else(
+        || SAY.to_owned(),
+        |workspace| format!("begin a conversation on {workspace}"),
+    )
 }
 
 /// What the native field said about itself this frame.

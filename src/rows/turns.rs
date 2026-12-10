@@ -159,6 +159,7 @@ fn aggregate(
         // tokens and inference calls stand behind it.
         preview: String::new(),
         body: String::new(),
+        input: Vec::new(),
         hover: format!("{TURN_HOVER}{TERM_SEP}{}", counts.say()),
         class: RowClass::Other,
         tone: Tone::Weak,

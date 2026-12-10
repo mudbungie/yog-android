@@ -73,13 +73,9 @@ impl Shell {
             if !slashing {
                 self.dock(ui, snap);
             }
-            // **A conversation in the queue is waiting on a typed reply**
-            // (yog bl-42c7): the hint says so, and the box is the answer.
-            let asking = snap
-                .queue
-                .iter()
-                .any(|row| row.workspace == workspace && row.agent == agent);
-            let hint = crate::draft::hint(None, asking);
+            // **The field says nothing of asking** (bl-4faf, lernie
+            // bl-81d0): a reply is typed here like any other words.
+            let hint = crate::draft::hint(None);
             if let Some(taken) = self.compose(ui, snap, &hint, &["message"]) {
                 self.deposit(snap, taken);
             }
@@ -142,6 +138,25 @@ impl Shell {
                                 bubbled(ui, own, |ui| {
                                     super::chat::echo(ui, &echo.text, echo.fate);
                                 });
+                            }
+                            // **A running turn always says what it is doing**
+                            // (§23 item 6; bl-4faf): where no row of it is in
+                            // flight, one live line at the foot.
+                            let flight = snap
+                                .conversations
+                                .iter()
+                                .find(|row| row.root_id == agent)
+                                .and_then(|row| row.flight.as_ref());
+                            if let Some(row) =
+                                crate::rows::doing(&painted, flight, snap.delta.as_deref())
+                            {
+                                let line = crate::rows::Line {
+                                    row,
+                                    part: crate::rows::Part::Said,
+                                    before: crate::rows::Before::Gap,
+                                };
+                                super::chat::before(ui, line.before);
+                                super::chat::body_of(ui, &line);
                             }
                         });
                     });

@@ -40,6 +40,7 @@ pub(super) fn row(
         prefix,
         preview,
         body,
+        input: Vec::new(),
         hover: String::new(),
         class,
         tone,

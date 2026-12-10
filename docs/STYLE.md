@@ -161,13 +161,25 @@ it. No chip, no fill and no caret on the rule.
 **The prompt line** (`composer`): `›` in the brand at the left edge plus `M`,
 a `TOUCH`-square target of its own (it opens the verb sheet); the platform
 field beside it, dressed by `shell::theme::skin` — `SURFACE`, the one-point
-brand ring while it holds the caret, the attention tint while the
-conversation asks, resting at `TOUCH` and growing to its cap only while
-focused; `send` at the right end in the brand on bare ground, painted only
-while the draft holds text. Its hint in `INK_FAINT`: `say it`; in start
-mode `begin a conversation on <workspace>`; while the conversation asks
-`it is waiting on you`. It stands directly under the transcript, on the
-rule (DESIGN §23 item 4).
+brand ring while it holds the caret, resting at `TOUCH` and growing to its
+cap only while focused; `send` at the right end in the brand on bare ground,
+painted only while the draft holds text. Its hint in `INK_FAINT`: `say it`;
+in start mode `begin a conversation on <workspace>`. **No asking cue**
+(DESIGN §22 item 3; bl-4faf): no tint and no asking hint — the field looks
+the same whether or not the conversation waits. It stands directly under
+the transcript, on the rule (DESIGN §23 item 4).
+
+**A working's steps** (`chat::trail`; DESIGN §23 item 6): the counted line
+folds only a turn whose final prose stands — a working with no answer after
+it stands open on its compact steps; an opened call, or one in flight,
+carries its whole input under its line in the code face — the first string
+value in `INK` as written, real newlines, then every other key beneath it,
+one `key: value` line each in `INK_WEAK`, the value as compact JSON, nothing
+elided, wrapped at the width — then its output. **While the turn runs with no
+row of it in flight**, one live line at the transcript's foot, `¦ «live»
+waiting on the model` (or *the model is responding — nothing said yet*,
+*the model is thinking — no words of it have arrived*, as the stream says),
+in the model's weight (bl-4faf).
 
 **The verb sheet** (`slash`): a `SURFACE` box with a `HAIRLINE` frame and
 `RADIUS` corners, laid out directly above the prompt line — never over the

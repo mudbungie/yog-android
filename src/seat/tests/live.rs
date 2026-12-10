@@ -62,6 +62,9 @@ fn a_writing_conversation_streams_its_tail_and_the_frames_fold() {
         tail(s).is_some_and(|(_, text)| text == "then this")
     });
     assert_eq!(tail(&snap).unwrap_or_default().0, "first I");
+    // The lane's last delta word rides the snapshot for the live line
+    // (bl-4faf), verbatim.
+    assert_eq!(snap.delta.as_deref(), Some("text"));
     // One tail, never two: the lane replaced the read's own rather than
     // painting beside it (bl-e3d1).
     assert_eq!(

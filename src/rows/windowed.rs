@@ -20,7 +20,7 @@
 //! not become the second implementation that ruling exists to prevent.
 
 use super::build::{as_, key, row};
-use super::call::head;
+use super::call::{head, whole};
 use super::{Kind, Row, RowClass, Tone};
 
 pub(super) fn windowed_row(name: &str, tool: &str, input: &str, exit_code: Option<i64>) -> Row {
@@ -28,8 +28,14 @@ pub(super) fn windowed_row(name: &str, tool: &str, input: &str, exit_code: Optio
         None => (format!("{} — running", head(tool, input)), Tone::InFlight),
         Some(code) => (format!("{} — exit {code}", head(tool, input)), Tone::Plain),
     };
+    // **Its card carries the input the window holds** (bl-4faf; lernie
+    // §4.48 item 2): already bounded and flattened by the server, and
+    // replaced by the committed block's whole input once the record carries it.
     as_(
-        row(key(name, 0), prefix, input, RowClass::Other, tone, None),
+        Row {
+            input: whole(input),
+            ..row(key(name, 0), prefix, "", RowClass::Other, tone, None)
+        },
         Kind::Call,
     )
 }

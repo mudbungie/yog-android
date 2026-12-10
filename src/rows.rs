@@ -38,6 +38,7 @@ mod blocks;
 mod build;
 mod call;
 mod compacted;
+mod doing;
 mod project;
 mod trail;
 mod turns;
@@ -45,6 +46,7 @@ mod windowed;
 mod wounded;
 
 pub use blocks::{Block, blocks};
+pub use doing::doing;
 pub use trail::{Before, Line, Part, compact, glyph, lines, mark};
 
 /// The tone vocabulary, re-exported rather than restated: the wire already
@@ -170,6 +172,13 @@ pub struct Row {
     /// already fits the one line** — such a row has nothing to fold and shows
     /// no toggle, so the empty body *is* the fact and no second flag exists.
     pub body: String,
+    /// **A call's whole input** (bl-4faf; lernie bl-8b6a, bl-81d0), what an
+    /// opened call — or one in flight — shows above its output with nothing
+    /// elided ([`call::whole`]): the first element its first string value as
+    /// written, real newlines and all, then one `key: value` per other key. The head on
+    /// the call's line is elided; this is everything it cut. Empty on every
+    /// other row.
+    pub input: Vec<String>,
     /// What the prefix stands for; empty when the label says everything.
     pub hover: String,
     /// Which auto-knob this row answers to.

@@ -118,10 +118,8 @@ fn a_send_records_what_it_handed_over() {
 }
 
 #[test]
-fn the_hint_says_it_begins_waits_or_says_say_it() {
-    assert_eq!(hint(None, false), SAY);
-    assert_eq!(hint(None, false), "say it");
-    assert_eq!(hint(None, true), "it is waiting on you");
-    assert_eq!(hint(Some("alba"), false), "begin a conversation on alba");
-    assert_eq!(hint(Some("alba"), true), "begin a conversation on alba");
+fn the_hint_says_it_begins_or_says_say_it() {
+    assert_eq!(hint(None), SAY);
+    assert_eq!(hint(None), "say it");
+    assert_eq!(hint(Some("alba")), "begin a conversation on alba");
 }

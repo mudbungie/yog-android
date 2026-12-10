@@ -31,6 +31,11 @@ pub struct Snapshot {
     pub conversations: Vec<ConvRow>,
     /// The focused conversation's transcript; empty when none is focused.
     pub transcript: Vec<Entry>,
+    /// **The kind of the follow lane's last content event**, the server's
+    /// token verbatim (REMOTE §5.5) — `None` where no lane is held. What the
+    /// live line reads to say the model is thinking rather than responding
+    /// while no word of either has arrived (`rows::doing`; bl-4faf).
+    pub delta: Option<String>,
     /// **The focused conversation's own `agent` row** (bl-a7ec), read beside
     /// its transcript on every pass — what the rule's context and spend are
     /// painted from. `None` when none is focused.

@@ -570,7 +570,8 @@ One row per module, the same discipline as yog DESIGN §12: anything projected
 | `src/transport.rs` | the Seat: one connection per ask, the address list dialled in order with the endpoint that worked first (§21), each server name off the endpoint dialled | landed (bl-48d9; the list, bl-eb8e) |
 | `src/transport/wire.rs` | `Wire`, the four-class failure and its two predicates: which end failed, and whether the act was written and never answered (§19.1) | landed (bl-8641, third class bl-8bd0, fourth bl-07b1, split out bl-07b1) |
 | `src/test_support.rs` + `test_support/serve.rs` | tests only: openssl-minted PKI; the one-shot and scripted multi-connection mTLS answering servers | landed (bl-48d9, split bl-5a98) |
-| `src/rows.rs` + `rows/{build,compacted,project,project/blocks}.rs` | the transcript's one-line row projection: the row vocabulary (class, tone, role, fold), the per-entry match and its labels, the preview/body split — pure, no paint | landed (bl-0ed6) |
+| `src/rows.rs` + `rows/{build,compacted,project,project/blocks}.rs` | the transcript's one-line row projection: the row vocabulary (class, tone, role, fold), the per-entry match and its labels, the preview/body split, and a call's whole input (`rows/call.rs`, bl-4faf) — pure, no paint | landed (bl-0ed6) |
+| `src/rows/doing.rs` | the one live line a running turn with nothing in flight stands at the transcript's foot (§23 item 6), read off the focused row's `flight` and the lane's last delta — pure | landed (bl-4faf) |
 | `src/rows/turns.rs` + `turns/{steps,counts}.rs` | the turn rollup: where a turn is, when its machinery folds to one aggregate line, and the census that line says | landed (bl-0ed6) |
 | `src/tools.rs` + `tools/{shell,files}.rs` | what this machine can run: the built-in table, its advertisement, and the dispatch | landed (bl-d366) |
 | `src/tools/bridged.rs` | the two-line answer protocol every Java bridge speaks, and the one parser that reads it — pure | landed (bl-f34f, out of `tools/ui.rs`) |
@@ -6488,12 +6489,14 @@ is a client of one server (entries are an upstream ask, §13.4).
    lets go of (`/priority` still reaches it); on the walk's measured faces
    effort stands from about 407 points of glass.
 
-3. *Amended by §23 item 4: the prompt line stands on the rule, directly under the transcript. The hints below are now what the code says (`draft::hint`, bl-6caf); until then the field said `message` on a conversation and `start a conversation` in start mode.* **The prompt line → the `EditText` behind `›`, with a `send` word.** `›`
+3. *Amended by §23 item 4: the prompt line stands on the rule, directly under the transcript. The hints below are now what the code says (`draft::hint`, bl-6caf); until then the field said `message` on a conversation and `start a conversation` in start mode.* *Amended by bl-4faf (lernie bl-81d0): the field carries no asking cue at all — no tint, no asking hint; it looks and hints the same whether or not the conversation is in the queue. The code never painted the tint this item promised.* **The prompt line → the `EditText` behind `›`, with a `send` word.** `›`
    in the brand at the left edge plus `M` (the body face carries U+203A; the
    baseline's `❯` paints as tofu, as on the desktop), the platform field
    after it, the hint in weak ink while it is empty — *say it*, *begin a
-   conversation on `<workspace>`* in start mode, *it is waiting on you* while
-   it asks — and the attention tint while the conversation asks. It rests at
+   conversation on `<workspace>`* in start mode (*it is waiting on you*
+   while it asked, and an attention tint, until bl-4faf removed both: what
+   says a conversation waits is the attention count and the transcript's
+   own rows). It rests at
    the touch floor and grows only while it holds the caret (§13.2, bl-0691,
    kept). **There is a send, and it is the word `send` in the brand at the
    field's right end, bare ground, painted only while the draft holds
@@ -7120,6 +7123,65 @@ earning one.
    between*; open, *folds the working back to its one line* — the
    desktop's two sentences. Nothing else here moves: the three stages, the
    fold set keyed under the conversation, and the `fold` knob.
+
+   **An unanswered working never folds, and a running turn always says
+   what it is doing** (bl-4faf, mirroring lernie bl-8b6a §4.45 item 5 and
+   bl-81d0). Operator ruling 2026-12-04, verbatim: *"I'm not seeing the
+   thinking or really any accessible "what is happening" while the model is
+   doing. I just got "3 tool calls". There should be thinking, there should
+   be invocations. I never got a final response back from the model at
+   all."* So:
+   - **The counted line folds only a turn whose final prose stands.** A
+     working with no final model prose after it in its turn — the turn
+     died, was stopped, or the operator spoke again first — stands open
+     with its compact steps, as it did while running. This seat already
+     read it so (`rows::turns` rolls a turn up only where its last row is
+     the model talking; any other run gets the `#trail` head, open until
+     shut), and it is read off the turn's shape with nothing stored. **The
+     `response` elbow after an open working stands only before the model's
+     own prose**: a wound or a note after an unanswered working is not its
+     answer (`rows::trail::between`).
+   - **While the server says the focused conversation runs and no row of
+     its last turn is in flight** — no call unanswered, no thought or prose
+     streaming — **one live line stands at the transcript's foot**
+     (`rows::doing`), under the echo where one stands, saying the fact the
+     shape gives: `«live» the model is thinking — no words of it have
+     arrived` where the row's `flight` is `inference` and the lane's last
+     delta (`Snapshot::delta`, the frame's `delta` word) was `thinking`;
+     `«live» the model is responding — nothing said yet` where it is
+     `inference` with nothing else to go on; and `«live» waiting on the
+     model` for any other flight — a result the model has yet to answer, or
+     the wait after a sent message once a driver has taken it. **Where the
+     desktop reads the transcript's shape and, for the sent-message wait,
+     the roster's word that a driver runs it (lernie bl-81d0), this seat
+     reads the row's `flight` alone**: it is the one liveness fact every
+     live surface here already spends (`crate::live`, REMOTE §9.4 — the
+     server states, the seat never derives), and it covers both cases with
+     one reading. A stopped or idle conversation has no flight and shows no
+     line. The last turn is the rows after the last message delivered to
+     the conversation, so a call an older turn never answered does not hush
+     it. No thinking text is invented: the line says the fact and nothing
+     under it.
+
+   **An opened call shows its whole input** (bl-4faf, mirroring lernie
+   bl-8b6a §4.48 item 2 and bl-81d0). Operator ruling 2026-12-04, verbatim:
+   *"Bash tool call interface is good except that when expanded I don't get
+   to see the whole command. I'd like to be shown the full "what ran"."* The
+   call line's head (`rows::call::head`) elides the input at 60 characters
+   and is kept as it is. Opened, and in flight, the step carries the
+   complete input above its output in the code face, nothing elided,
+   wrapped at the width it has (`Row::input`, `rows::call::whole`): for an
+   object input holding a string, its first string value as written in
+   `INK` — real newlines, not JSON escapes — then **every other key beneath
+   it**, one `key: value` line each in `INK_WEAK`, the value as compact
+   JSON; otherwise the input pretty-printed; input that is not JSON, as
+   itself. An input with one key looks as it did — its value alone. *First*
+   is serde_json's map order, alphabetical; the head keeps reading the
+   object's first value. A call's input is said once: a running call's
+   payload is no longer the raw input under its head. On the live lane the
+   input is what the window carries, which the server has already bounded
+   and flattened to one line (REMOTE §5.5); the committed block carries it
+   whole and replaces it.
 
 7. **Four bubbles, by role** (item 7; `crate::theme::bubble`,
    `shell/chat.rs`; amends STYLE §5 *a block … never bubbled*). Under each

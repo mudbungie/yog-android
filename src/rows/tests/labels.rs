@@ -110,7 +110,8 @@ fn thinking_is_machinery_with_nobody_speaking() {
 fn an_unretired_tool_call_says_running_beside_the_pulse() {
     let rows = go(&[model("001", vec![call("t1", "Read", "{\"path\":\"x\"}")])]);
     assert_eq!(rows[0].prefix, "Read(\"x\") — running");
-    assert_eq!(rows[0].preview, "{\"path\":\"x\"}");
+    assert_eq!(rows[0].preview, "", "its input is its card's, said once");
+    assert_eq!(rows[0].input, ["x"]);
     assert_eq!(rows[0].kind, Kind::Call);
     assert_eq!(rows[0].tone, Tone::InFlight);
     assert_eq!(rows[0].role, None);
@@ -167,7 +168,8 @@ fn a_windowed_call_in_flight_reads_as_the_committed_block_does() {
     let rows = go(&[windowed("box2_Bash", "{\"command\":\"uptime\"}", None)]);
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].prefix, "box2_Bash(\"uptime\") — running");
-    assert_eq!(rows[0].preview, "{\"command\":\"uptime\"}");
+    assert_eq!(rows[0].preview, "");
+    assert_eq!(rows[0].input, ["uptime"]);
     assert_eq!(rows[0].class, RowClass::Other);
     assert_eq!(rows[0].tone, Tone::InFlight);
     assert_eq!(rows[0].role, None);

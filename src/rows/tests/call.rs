@@ -64,3 +64,41 @@ fn only_a_matching_id_retires_a_call() {
         "an orphan result stands alone"
     );
 }
+
+/// **An opened call shows its whole input** (bl-4faf; lernie bl-8b6a,
+/// bl-81d0): the first string value as written, real newlines and all, then every
+/// other field as `key: value` — while the head keeps its sixty-character cut.
+#[test]
+fn a_call_carries_its_whole_input_and_its_head_stays_cut() {
+    let input = |raw: &str| {
+        go(&[model("001", vec![call("t1", "bash", raw)])])[0]
+            .input
+            .clone()
+    };
+    let script = format!("cd /src && {}\ncargo test", "x".repeat(80));
+    let raw = serde_json::json!({"command": script, "description": "run it", "timeout": 30});
+    let rows = go(&[
+        model("001", vec![call("t1", "bash", &raw.to_string())]),
+        result("002", "t1", "ok", false),
+    ]);
+    assert_eq!(rows[0].kind, Kind::Answered);
+    assert!(rows[0].prefix.ends_with("…)"), "{}", rows[0].prefix);
+    assert_eq!(
+        rows[0].input,
+        [script.as_str(), "description: \"run it\"", "timeout: 30"]
+    );
+    assert_eq!(
+        input("{\"command\":\"ls\"}"),
+        ["ls"],
+        "one key is its value"
+    );
+    assert_eq!(
+        input("{\"n\":1,\"s\":\"x\"}"),
+        ["x", "n: 1"],
+        "the first STRING value leads"
+    );
+    assert_eq!(input("{\"n\":1}"), ["{\n  \"n\": 1\n}"]);
+    assert_eq!(input("[1,2]"), ["[\n  1,\n  2\n]"]);
+    assert_eq!(input("plain\nmore"), ["plain\nmore"]);
+    assert!(input("").is_empty());
+}

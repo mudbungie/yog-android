@@ -47,7 +47,7 @@ impl Shell {
     /// is ever on screen, they are the same gesture at two depths, and the IME
     /// bridge addresses exactly one field by that id (bl-014e).
     fn starter(&mut self, ui: &mut egui::Ui, snap: &Snapshot, workspace: &str) {
-        let hint = crate::draft::hint(Some(workspace), false);
+        let hint = crate::draft::hint(Some(workspace));
         if let Some(goal) = self.compose(ui, snap, &hint, &["prepare", "prompt"])
             && let Some(model) = self.model()
         {

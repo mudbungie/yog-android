@@ -26,7 +26,7 @@ mod blocks;
 const OPERATOR: [&str; 2] = ["user", "op"];
 /// Who the live tail is when no committed turn has named its model yet — the
 /// desktop's own word for the growing turn (lernie `chat::LIVE`).
-const LIVE: &str = "«live»";
+pub(super) const LIVE: &str = "«live»";
 /// The mark a model's reasoning wears after its speaker (lernie `rows::block`).
 pub(super) const THINKING: &str = "thinking";
 /// A result deposit can assert an ending and no content, so its body is empty

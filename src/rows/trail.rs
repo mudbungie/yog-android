@@ -14,10 +14,12 @@
 //!
 //! **A finished turn's rollup IS its trail's head** ([`super::turns`]): it
 //! already folds the turn's machinery and counts it. A run that did not roll
-//! up — a turn still running, or one that ended on machinery — gets a head of
-//! its own here, **open** until the operator shuts it, because what is still
-//! happening is the show; its key is the run's first entry with `#trail`
-//! where the rollup's has `#turn`, so a flip on one never lands on the other.
+//! up — a turn still running, or one with no answer after it: it died, was
+//! stopped, or the operator spoke again first — gets a head of its own here,
+//! **open** until the operator shuts it, because the counted line folds only
+//! over a turn whose final prose stands (bl-4faf; lernie bl-8b6a); its key
+//! is the run's first entry with `#trail` where the rollup's has `#turn`, so
+//! a flip on one never lands on the other.
 
 use std::collections::BTreeSet;
 
@@ -161,7 +163,9 @@ fn between(above: &Line, row: &Row, turns: usize) -> Before {
         } else {
             Before::Gap
         }
-    } else if after_trail {
+    } else if after_trail && row.role == Some(Role::Model) {
+        // The elbow parts a working from its ANSWER (bl-4faf; lernie
+        // bl-8b6a): a wound or a note after an unanswered working is not one.
         Before::Response
     } else if glyph(&above.row) == glyph(row) {
         Before::Nothing
@@ -181,6 +185,7 @@ fn made(steps: &[Row], folds: &BTreeSet<String>) -> Row {
         prefix: head_word(steps),
         preview: String::new(),
         body: String::new(),
+        input: Vec::new(),
         hover: String::new(),
         class: RowClass::Other,
         tone: Tone::Weak,

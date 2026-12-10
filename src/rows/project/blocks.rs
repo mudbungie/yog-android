@@ -5,7 +5,7 @@
 //! kind on the wire touches only the match, a new block kind only this file.
 
 use super::super::build::{as_, row};
-use super::super::call::{head, result_of};
+use super::super::call::{head, result_of, whole};
 use super::super::{Kind, Role, Row, RowClass, Tone};
 use crate::codec::{Block, Entry};
 
@@ -13,7 +13,9 @@ use crate::codec::{Block, Entry};
 /// says so in words beside the pulse — the hue is never the only carrier —
 /// and its payload is the input the wire already capped. **A call its result
 /// has met is one row** ([`super::super::call`]): its head names the call and
-/// the result is its payload, folded to its first line and unfolded in place;
+/// the result is its payload, folded to its first line and unfolded in place
+/// under the call's whole input ([`whole`]; a running call's payload is that
+/// input alone, so nothing is said twice);
 /// a failed one wears the error accent and nothing else does, because how a
 /// call ended is the trail's mark, not a hue over the whole step. **The
 /// model's prose and reasoning say the model id** (`<model id>`, `<model id>
@@ -41,14 +43,17 @@ pub(super) fn block_row(entries: &[Entry], key: String, model_id: &str, block: &
         ),
         Block::ToolUse { id, name, input } => match result_of(entries, id) {
             None => as_(
-                row(
-                    key,
-                    format!("{} — running", head(name, input)),
-                    input,
-                    RowClass::Other,
-                    Tone::InFlight,
-                    None,
-                ),
+                Row {
+                    input: whole(input),
+                    ..row(
+                        key,
+                        format!("{} — running", head(name, input)),
+                        "",
+                        RowClass::Other,
+                        Tone::InFlight,
+                        None,
+                    )
+                },
                 Kind::Call,
             ),
             Some((content, failed)) => {
@@ -61,7 +66,13 @@ pub(super) fn block_row(entries: &[Entry], key: String, model_id: &str, block: &
                     tone,
                     None,
                 );
-                as_(said, Kind::Answered)
+                as_(
+                    Row {
+                        input: whole(input),
+                        ..said
+                    },
+                    Kind::Answered,
+                )
             }
         },
         // A block kind a newer server of this major spells (REMOTE §3.2). The

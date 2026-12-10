@@ -60,6 +60,8 @@ impl Standing {
         // lane obeys.
         out.transcript =
             crate::live::settled(out.transcript, self.live.as_ref(), self.flight(focus));
+        // What the live line reads to tell thinking from responding (bl-4faf).
+        out.delta = self.live.as_ref().and_then(|stream| stream.delta.clone());
         // Painted onto the published snapshot as well as onto `fresh`: a
         // pass that failed republishes last-good rows, and the selectors'
         // offerings are not the pass's to lose (bl-0267).
