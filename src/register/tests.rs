@@ -55,7 +55,7 @@ fn a_claim_posts_the_public_key_files_the_answer_and_says_the_word() {
     let body: Value = serde_json::from_str(body).unwrap();
     let sent = body["public_key"].as_str().unwrap();
     let spki = SubjectPublicKeyInfoDer::from_pem_slice(sent.as_bytes()).unwrap();
-    assert_eq!(spki.as_ref().len(), 91);
+    assert_eq!(spki.as_ref().len(), 2614);
     assert_eq!(
         body.as_object().unwrap().len(),
         1,
@@ -172,15 +172,19 @@ fn the_bridges_answer_is_read_as_a_status_and_a_body() {
     }
 }
 
-/// Material this app did not make has no word: nothing filed, and a leaf
-/// carried here by hand under another key.
+/// A word needs a key and the CA: nothing filed has none, and neither has a
+/// key file that is no key or a store that lost its anchors.
 #[test]
-fn material_that_was_never_offered_has_no_word() {
+fn material_missing_a_key_or_its_ca_has_no_word() {
     let dir = scratch();
     assert_eq!(word(&dir), None);
     mint_ca(&dir, "ca");
     mint_leaf(&dir, "ca", "client", false);
-    assert_eq!(word(&dir), None, "an RSA key is not one this app made");
+    assert!(word(&dir).is_some());
+    let key = std::fs::read(dir.join(KEY)).unwrap();
+    std::fs::write(dir.join(KEY), "no key").unwrap();
+    assert_eq!(word(&dir), None);
+    std::fs::write(dir.join(KEY), key).unwrap();
     std::fs::remove_file(dir.join(ANCHORS)).unwrap();
     assert_eq!(word(&dir), None);
 }

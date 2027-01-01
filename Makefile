@@ -2,6 +2,13 @@
 
 all: check
 
+# The suite signs ML-DSA certificates, which needs OpenSSL 3.5. The builder
+# image keeps one off PATH beside its distribution's 3.0; take it where it
+# exists, and leave every other box's PATH alone.
+ifneq ($(wildcard /opt/openssl-3.5/bin/openssl),)
+export PATH := /opt/openssl-3.5/bin:$(PATH)
+endif
+
 build:
 	cargo build
 

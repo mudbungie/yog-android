@@ -15,13 +15,17 @@ pub use serve::{
     Turn, serve_at, serve_lanes, serve_many, serve_once, serve_turns, serve_versioned,
 };
 
+/// The algorithm every key and signature is in — the server's own mint's (yog
+/// REMOTE §15.5), so every wire this suite opens is that one.
+const ALGORITHM: &str = "ML-DSA-87";
+
 /// Mint a CA under `dir` as `<name>.pem`/`<name>.key`.
 pub fn mint_ca(dir: &Path, name: &str) {
     let (key, pem, subj) = names(name);
     run(
         dir,
         &[
-            "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-keyout", &key, "-out",
+            "req", "-x509", "-newkey", ALGORITHM, "-nodes", "-days", "2", "-keyout", &key, "-out",
             &pem, "-subj", &subj,
         ],
     );
@@ -67,7 +71,7 @@ fn mint_graded(dir: &Path, ca: &str, name: &str, ip_san: bool, unit: Option<&str
     run(
         dir,
         &[
-            "req", "-newkey", "rsa:2048", "-nodes", "-keyout", &key, "-out", &csr, "-subj", &subj,
+            "req", "-newkey", ALGORITHM, "-nodes", "-keyout", &key, "-out", &csr, "-subj", &subj,
         ],
     );
     // EVERY leaf gets an extensions file, not only the server's: webpki

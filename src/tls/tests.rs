@@ -8,7 +8,8 @@ use rustls::NamedGroup;
 use rustls::crypto::aws_lc_rs::{default_provider, kx_group};
 use rustls::crypto::{CryptoProvider, SupportedKxGroup};
 
-/// One mTLS handshake, in memory, between this seat's own configuration and
+/// One mTLS handshake, in memory (a flight is read to its end: one read takes
+/// 4 KiB of it, and an ML-DSA-87 chain is longer), between this seat's own configuration and
 /// a server whose provider is `peer`: the key exchange group the two agreed.
 fn agreed(peer: CryptoProvider) -> NamedGroup {
     let dir = scratch();
@@ -23,12 +24,18 @@ fn agreed(peer: CryptoProvider) -> NamedGroup {
     while client.is_handshaking() || server.is_handshaking() {
         let mut flight = Vec::new();
         client.write_tls(&mut flight).unwrap();
-        server.read_tls(&mut flight.as_slice()).unwrap();
-        server.process_new_packets().unwrap();
+        let mut unread = flight.as_slice();
+        while !unread.is_empty() {
+            server.read_tls(&mut unread).unwrap();
+            server.process_new_packets().unwrap();
+        }
         let mut flight = Vec::new();
         server.write_tls(&mut flight).unwrap();
-        client.read_tls(&mut flight.as_slice()).unwrap();
-        client.process_new_packets().unwrap();
+        let mut unread = flight.as_slice();
+        while !unread.is_empty() {
+            client.read_tls(&mut unread).unwrap();
+            client.process_new_packets().unwrap();
+        }
     }
     client.negotiated_key_exchange_group().unwrap().name()
 }

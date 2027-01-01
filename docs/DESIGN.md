@@ -84,11 +84,10 @@ and carries its own bindings for these targets. The `ring` crate itself stays
 in the manifest for what spends it directly (§5: the registration key).
 
 **What is NOT post-quantum, so nobody reads the paragraph above as more than
-it is:** the certificates. Authentication is still classical signatures —
-the operator CA and every leaf — and so is the P-256 registration key (§5)
-and the APK's own signature (§20). A post-quantum key exchange protects
-today's traffic from a later decryption; it does not stop a future forger.
-There is no deployable fix for that half yet. The packaged `curl` (§16.1)
+it is:** the APK's own signature (§20), which has no deployable fix. The
+wire's certificates and the registration key (§5) are ML-DSA-87 since the
+operator ruling of 2026-12-31, by the rollout in yog's REMOTE §15.5; a server
+still on ECDSA P-256 is reached until that rollout's last step. The packaged `curl` (§16.1)
 gets the same key exchange from its own OpenSSL, pinned on the 3.5 line for
 that reason (`Makefile`).
 
@@ -657,7 +656,7 @@ One row per module, the same discipline as yog DESIGN §12: anything projected
 | `src/shell/boot.rs` | android-only: the bootstrap gate — read the standing, start exactly that component, start nothing otherwise | landed (bl-7714) |
 | `src/shell/enroll.rs` | android-only: the configuration surface — the three branded choices, this device's confirmation word where it has one, and the screen behind each tap | landed (bl-0d3c, generalized bl-387f; the door, bl-1701) |
 | `src/shell/enroll/door.rs` + `door/work.rs` | android-only: the registration door (§5) — the URL field, `register`, `scan QR`, the outcome with its word and its wait, the carried leaf's file list and re-read; and the worker thread behind it with the one call into `dev.yog.Register` | landed (bl-1701, in place of `enroll/material.rs`) |
-| `src/register.rs` + `src/register/{url,key,entry}.rs` | §5, pure and host-tested: the registration URL read strictly, the P-256 key made here and its PEM, the confirmation word (yog's vector pinned), the door's answer read and filed as `material`'s four files, the claim over a caller-supplied request, the word read back off the files, and the watch that reads approval as the answer changing | landed (bl-1701) |
+| `src/register.rs` + `src/register/{url,key,entry}.rs` | §5, pure and host-tested: the registration URL read strictly, the ML-DSA-87 key made here and its PEM, the confirmation word (yog's vector pinned), the door's answer read and filed as `material`'s four files, the claim over a caller-supplied request, the word read back off the files, and the watch that reads approval as the answer changing | landed (bl-1701) |
 | `android/…/Register.java` | the one HTTPS POST, against the platform's public web roots: no redirect, a stated length out, either framing in, 64 KiB at most | landed (bl-1701) |
 | `src/scan.rs` | the QR decoder: a camera luminance frame in, the text a symbol carries out — a registration URL now (§5, §12) — plus the camera bridge's four-word vocabulary — pure, host-tested | landed (bl-d815) |
 | `tests/fixtures/enroll-v33m-{symbol.txt,payload.json}` | one foreign-encoded symbol at REMOTE §8.4's own bar (1567 bytes, version 33, level M, 149×149) and the bytes it carries | landed (bl-d815) |
@@ -702,8 +701,8 @@ deleted from this app in the act that lands the offer, not kept beside it.
    `https://<host>/yog/register/<code>`, good once and for ten minutes. That
    string is all that travels to the new device — by eye, by paste, or as a
    QR symbol — and it carries no key and no certificate.
-2. **This device makes its own P-256 key pair** (`register::key`, `ring`) and
-   POSTs the public half, as PEM, in the one JSON field `public_key`. The
+2. **This device makes its own ML-DSA-87 key pair** (`register::key`: a seed
+   from `ring`, the public half from rustls) and POSTs the public half, as PEM, in the one JSON field `public_key`. The
    private half is written beside the leaf and goes nowhere else.
 3. The door answers the workspace, the name, the grade, the address list
    (§21), the operator CA and the leaf it just signed. `register::entry`

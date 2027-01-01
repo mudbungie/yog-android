@@ -74,25 +74,32 @@ fn base64_pads_as_the_standard_does() {
     }
 }
 
-/// **A made key is a P-256 pair in the two encodings the material and the claim
-/// need**: 91 bytes of `SubjectPublicKeyInfo`, and a PKCS#8 private key that
+/// **A made key is an ML-DSA-87 pair in the two encodings the material and the claim
+/// need**: 2614 bytes of `SubjectPublicKeyInfo`, and a PKCS#8 private key that
 /// rustls reads back out of its PEM. Two makes are two keys.
 #[test]
-fn a_made_key_is_p256_and_reads_back_as_the_private_key_on_disk() {
+fn a_made_key_is_ml_dsa_87_and_reads_back_as_the_private_key_on_disk() {
     let made = make().unwrap();
-    assert_eq!(made.spki.len(), 91);
-    assert_eq!(made.spki.get(26), Some(&0x04), "an uncompressed point");
+    assert_eq!(made.spki.len(), 2614);
     let text = pem("PRIVATE KEY", &made.pkcs8);
     let read = PrivateKeyDer::from_pem_slice(text.as_bytes()).unwrap();
     assert_eq!(read.secret_der(), made.pkcs8.as_slice());
+    let signer = rustls::crypto::aws_lc_rs::sign::any_supported_type(&read).unwrap();
+    assert!(
+        signer
+            .choose_scheme(&[rustls::SignatureScheme::ML_DSA_87])
+            .is_some(),
+        "it signs a handshake as ML-DSA-87"
+    );
     let public = pem("PUBLIC KEY", &made.spki);
     assert!(SubjectPublicKeyInfoDer::from_pem_slice(public.as_bytes()).is_ok());
     assert_ne!(make().unwrap().spki, made.spki);
 }
 
 /// **The word is derivable from what is on disk**: the public half comes back
-/// out of the private key's PEM, and a key that is not P-256 PKCS#8 — the RSA
-/// leaf a hand-carried recipe may mint — has none.
+/// out of the private key's PEM, for the ML-DSA-87 key a registration makes and
+/// for the P-256 one an earlier build made, and bytes that are no key have
+/// none.
 #[test]
 fn the_public_half_is_read_back_out_of_the_private_keys_pem() {
     let made = make().unwrap();

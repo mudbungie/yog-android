@@ -57,7 +57,7 @@ rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", 
 # entered as the provider rustls then selected, so naming it added a lockfile
 # EDGE and no crate. rustls no longer selects it (bl-12b7, above), so this
 # line is now the only thing holding the crate in the graph, and what holds
-# it is registration (DESIGN §5): the P-256 key this device makes for itself
+# it is registration (DESIGN §5): the ML-DSA-87 key this device makes for itself
 # and the SHA-256 its confirmation word is read from. The punched wire it was
 # first named for is deleted (yog REMOTE §15.4).
 ring = "0.17"

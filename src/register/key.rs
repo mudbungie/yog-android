@@ -1,7 +1,7 @@
 //! **The key this device makes for itself, and the word both ends show** (yog REMOTE
 //! §15.1 steps 2 and 3).
 //!
-//! A registering device generates a P-256 pair and sends only the public half.
+//! A registering device generates an ML-DSA-87 pair and sends only the public half.
 //! The private half is written beside the leaf and goes nowhere else — which
 //! is the whole of what the offer changed about enrollment: nothing that is
 //! the device ever travels.
@@ -13,8 +13,7 @@
 //! [`ALPHABET`]. The server computes the same from what it signed and what it
 //! holds, so an impostor between the two cannot make them agree.
 
-use ring::rand::SystemRandom;
-use ring::signature::{ECDSA_P256_SHA256_ASN1_SIGNING, EcdsaKeyPair, KeyPair};
+use ring::rand::{SecureRandom, SystemRandom};
 use rustls::pki_types::pem::PemObject;
 use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 
@@ -22,17 +21,16 @@ use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 /// `I`, `O`, `0` and `1`, because a person reads them.
 pub const ALPHABET: &[u8; 32] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-/// Everything a P-256 `SubjectPublicKeyInfo` says ahead of the point itself:
-/// the algorithm (`id-ecPublicKey`, `prime256v1`) and the bit string's head.
-/// With the 65-byte uncompressed point after it, the 91 bytes REMOTE §15.1
-/// names.
-const SPKI_HEAD: [u8; 26] = [
-    0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a,
-    0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07, 0x03, 0x42, 0x00,
+/// What the PKCS#8 of an ML-DSA-87 private key says ahead of its seed: version
+/// 0, `id-ml-dsa-87`, and the seed form of the key (RFC 9881). The 32 bytes
+/// after it are the whole private key.
+const SEED_HEAD: [u8; 22] = [
+    0x30, 0x34, 0x02, 0x01, 0x00, 0x30, 0x0b, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04,
+    0x03, 0x13, 0x04, 0x22, 0x80, 0x20,
 ];
 
 /// What a device whose random source or key generation failed is told.
-const NO_KEY: &str = "this device could not generate a P-256 key";
+const NO_KEY: &str = "this device could not generate a key";
 
 /// A key pair made on this device.
 pub struct Made {
@@ -42,27 +40,27 @@ pub struct Made {
     pub spki: Vec<u8>,
 }
 
-/// Make one, from the system's random source.
+/// Make one, from the system's random source: 32 random bytes are the whole
+/// private key, and the TLS stack that will sign with it derives the public
+/// half ([`spki`]).
 pub fn make() -> Result<Made, String> {
-    let rng = SystemRandom::new();
-    let alg = &ECDSA_P256_SHA256_ASN1_SIGNING;
-    let pkcs8 = EcdsaKeyPair::generate_pkcs8(alg, &rng).map_err(|_| NO_KEY.to_owned())?;
-    let spki = spki(pkcs8.as_ref()).ok_or_else(|| NO_KEY.to_owned())?;
-    Ok(Made {
-        pkcs8: pkcs8.as_ref().to_vec(),
-        spki,
-    })
+    let mut seed = [0u8; 32];
+    SystemRandom::new()
+        .fill(&mut seed)
+        .map_err(|_| NO_KEY.to_owned())?;
+    let pkcs8 = [SEED_HEAD.as_slice(), &seed].concat();
+    let spki = spki(&pkcs8).ok_or_else(|| NO_KEY.to_owned())?;
+    Ok(Made { pkcs8, spki })
 }
 
-/// The public half of a P-256 private key (PKCS#8 DER), as the
-/// `SubjectPublicKeyInfo` the word is read from. `None` for any other key —
-/// a leaf carried here by hand under another algorithm has no word.
+/// The public half of a private key (PKCS#8 DER), as the
+/// `SubjectPublicKeyInfo` the word is read from, whatever its
+/// algorithm: a key made before ML-DSA has a word too. `None` for bytes that
+/// are no key.
 pub fn spki(pkcs8: &[u8]) -> Option<Vec<u8>> {
-    let alg = &ECDSA_P256_SHA256_ASN1_SIGNING;
-    let pair = EcdsaKeyPair::from_pkcs8(alg, pkcs8, &SystemRandom::new()).ok()?;
-    let mut spki = SPKI_HEAD.to_vec();
-    spki.extend_from_slice(pair.public_key().as_ref());
-    Some(spki)
+    let key = PrivateKeyDer::Pkcs8(pkcs8.into());
+    let signer = rustls::crypto::aws_lc_rs::sign::any_supported_type(&key).ok()?;
+    Some(signer.public_key()?.to_vec())
 }
 
 /// [`spki`] for a private key as its PEM file holds it.

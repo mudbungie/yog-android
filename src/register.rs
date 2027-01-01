@@ -6,7 +6,7 @@
 //!
 //! 1. The URL is read ([`url`]); anything that is not a registration URL
 //!    refuses before a socket opens.
-//! 2. This device makes a P-256 key pair ([`key`]). The private half is never
+//! 2. This device makes an ML-DSA-87 key pair ([`key`]). The private half is never
 //!    sent anywhere.
 //! 3. The public half is posted to the URL over HTTPS. **The request itself
 //!    is the caller's** — on a phone it is the platform's own HTTPS client,
@@ -141,8 +141,7 @@ pub fn claim(
 
 /// **The confirmation word of the material in `dir`**, read off the files:
 /// the private key's public half and the operator CA. `None` where there is
-/// no material, or its key is one this app did not make — a leaf carried here
-/// by hand was never offered, so it has no word.
+/// no material, or none the TLS stack can read a key out of.
 pub fn word(dir: &Path) -> Option<String> {
     let read = |leaf: &str| std::fs::read_to_string(dir.join(leaf)).ok();
     let spki = key::spki_of(&read(crate::material::KEY)?)?;

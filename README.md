@@ -24,7 +24,7 @@ nothing runs — the first screen is the three bootstraps as branded choices:
 screen that explains one; it stores no mode. The two enrollment screens are
 the **registration door** (DESIGN §5; yog REMOTE §15): an operator on a seat
 that is already connected mints an offer, and this device scans or is pasted
-its one-time URL, makes its own P-256 key, claims the offer over HTTPS, shows
+its one-time URL, makes its own ML-DSA-87 key, claims the offer over HTTPS, shows
 a six-character confirmation word, and is refused everything until the
 operator approves the row that shows the same word. No private key travels. A leaf with `OU=foot`
 runs the tool host; any other leaf runs the seat (REMOTE §4.2). The foot's
